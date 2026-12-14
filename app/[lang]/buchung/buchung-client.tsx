@@ -381,7 +381,7 @@ export default function Buchung() {
   // Tek fiyat tablosu: hedef sabit fiyatlıysa (ör. Interlaken, Lenzerheide) adres ve saatten bağımsız tutar
   const routeName = route ? (typeof route.to === "string" ? route.to : `${route.to.de} ${route.to.en}`) : "";
   const fixedFor = (v: (typeof fleet)[number]): number | null =>
-    route ? fixedPrice(routeName, v.id) : showCustom ? fixedTripPrice(cFrom, cTo, v.id) : null;
+    route ? fixedPrice(routeName, v.id, date) : showCustom ? fixedTripPrice(cFrom, cTo, v.id, date) : null;
   const fixedCustom = showCustom && fixedFor(chosen ?? sorted[0]) !== null;
   const priceFor = (v: (typeof fleet)[number]): number => {
     if (!hasTrip) return 0;

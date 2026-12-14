@@ -74,9 +74,9 @@ export default function PriceCalc({ defaultTo = "", toCoords, title, source = "i
 
   const km = route ? route.km : quote?.km ?? null;
   // Tek fiyat tablosu: hedef sabit fiyatlıysa adres ve saatten bağımsız; S-Class mesafe tarifesiyle
-  const fixedAny = fixedTripPrice(from, to, "business_class_e") !== null;
+  const fixedAny = fixedTripPrice(from, to, "business_class_e", date) !== null;
   const amountFor = (id: (typeof fleet)[number]["id"]): number | null =>
-    fixedTripPrice(from, to, id) ?? (km !== null ? transferPrice(km, id, time || null) : null);
+    fixedTripPrice(from, to, id, date) ?? (km !== null ? transferPrice(km, id, time || null) : null);
   const night = isNightTime(time) && !fixedAny;
   const past = isPastDateTime(date, time);
   const chf = (n: number) => `CHF ${n.toFixed(2)}`;

@@ -161,20 +161,34 @@ export const isZrhAirportText = (s: string) =>
   /zrh|flughafen\s*z|zurich\s*airport|zürich\s*airport|zurich-airport/i.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
 
 /** Tek fiyat tablosunda bir hedef varsa araç fiyatı (CHF); yoksa null (mesafe tarifesi geçerli) */
-export function fixedPrice(place: string | null | undefined, vehicle: VehicleId): number | null {
+/**
+ * Dönemsel sabit fiyatlar: yolculuk tarihi (YYYY-MM-DD) aralıktaysa (iki uç dahil) FIXED_PRICES yerine geçer.
+ * Yalnızca Zürich Havalimanı ↔ hedef güzergâhı için (fixedTripPrice ile aynı kural); S-Class etkilenmez.
+ */
+export const FIXED_PRICE_PERIODS: { names: string[]; from: string; to: string; business_class_e: number; business_family_v: number }[] = [
+  { names: ["Davos"], from: "2026-12-17", to: "2026-12-22", business_class_e: 550, business_family_v: 640 },
+];
+
+export function fixedPrice(place: string | null | undefined, vehicle: VehicleId, date?: string | null): number | null {
   if (!place || vehicle === "premium_s") return null;
   const p = foldPlace(place);
-  const hit = FIXED_PRICES.find((f) => f.names.some((n) => p.includes(foldPlace(n))));
+  const matches = (f: { names: string[] }) => f.names.some((n) => p.includes(foldPlace(n)));
+  const d = typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  if (d) {
+    const period = FIXED_PRICE_PERIODS.find((f) => d >= f.from && d <= f.to && matches(f));
+    if (period) return period[vehicle];
+  }
+  const hit = FIXED_PRICES.find(matches);
   return hit ? hit[vehicle] : null;
 }
 
 /** Pickup / dropoff metinlerinden sabit fiyat: yalnızca bir uç Zürich havalimanıysa geçerli */
-export function fixedTripPrice(pickup: string | null | undefined, dropoff: string | null | undefined, vehicle: VehicleId): number | null {
+export function fixedTripPrice(pickup: string | null | undefined, dropoff: string | null | undefined, vehicle: VehicleId, date?: string | null): number | null {
   const a = pickup ?? "", d = dropoff ?? "";
   if (!a || !d) return null;
   const aAir = isZrhAirportText(a), dAir = isZrhAirportText(d);
   if (aAir === dAir) return null;
-  return fixedPrice(aAir ? d : a, vehicle);
+  return fixedPrice(aAir ? d : a, vehicle, date);
 }
 
 // Süreler (min): normal trafikte sürüş süresi + küçük tampon (10/2026 güncellemesi — eski değerler ~50 km/s ile

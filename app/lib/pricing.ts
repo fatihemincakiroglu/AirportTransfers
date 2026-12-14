@@ -9,14 +9,15 @@ const VEHICLES: VehicleId[] = ["business_class_e", "business_family_v", "premium
 export function serverPrice(b: Record<string, unknown>): number | null {
   const p = (b.pricing ?? null) as { routeKey?: string | null; vehicleId?: string | null; hours?: number | null } | null;
   const time = typeof b.time === "string" ? b.time : null;
+  const date = typeof b.date === "string" ? b.date : null; // dönemsel sabit fiyatlar için (YYYY-MM-DD)
   const vehicle = p?.vehicleId && (VEHICLES as string[]).includes(p.vehicleId) ? (p.vehicleId as VehicleId) : null;
   if (!p || !vehicle) return null;
   if (p.hours && p.hours > 0) return hourlyPrice(p.hours, vehicle, time);
   const r = p.routeKey ? routes.find((x) => x.slug === p.routeKey) : null;
   // Tek fiyat tablosu: hedef sabit fiyatlıysa adres ve saatten bağımsız bu tutar geçerlidir
   const fixed = r
-    ? fixedPrice(typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`, vehicle)
-    : fixedTripPrice(typeof b.pickup === "string" ? b.pickup : null, typeof b.dropoff === "string" ? b.dropoff : null, vehicle);
+    ? fixedPrice(typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`, vehicle, date)
+    : fixedTripPrice(typeof b.pickup === "string" ? b.pickup : null, typeof b.dropoff === "string" ? b.dropoff : null, vehicle, date);
   if (fixed !== null) return fixed;
   if (r) return transferPrice(r.km, vehicle, time);
   return null; // özel güzergâh → serverPriceAsync
