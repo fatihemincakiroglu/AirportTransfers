@@ -166,7 +166,7 @@ export const isZrhAirportText = (s: string) =>
  * Yalnızca Zürich Havalimanı ↔ hedef güzergâhı için (fixedTripPrice ile aynı kural); S-Class etkilenmez.
  */
 export const FIXED_PRICE_PERIODS: { names: string[]; from: string; to: string; business_class_e: number; business_family_v: number }[] = [
-  { names: ["Davos"], from: "2026-12-17", to: "2026-12-22", business_class_e: 550, business_family_v: 640 },
+  { names: ["Davos"], from: "2027-01-17", to: "2027-01-22", business_class_e: 550, business_family_v: 640 },
 ];
 
 export function fixedPrice(place: string | null | undefined, vehicle: VehicleId, date?: string | null): number | null {
