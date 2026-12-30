@@ -57,7 +57,7 @@ export const routePosts: BlogPost[] = [
           "Ziele jenseits der Grenze – Weil am Rhein mit dem Vitra Campus, Lörrach, Saint-Louis oder der EuroAirport – fahren wir ebenfalls direkt an. Denken Sie bei Fahrten nach Deutschland oder Frankreich an Ihren Ausweis; was beim Grenzübertritt gilt, erklärt [Vom Flughafen Zürich nach Deutschland oder Österreich](/blog/transfer-flughafen-zuerich-deutschland-oesterreich-grenze).",
         ]},
         { h: "Saison und Anlässe", p: [
-          "Besonders früh buchen sollten Sie zu drei Zeiten: während der Art Basel im Juni, zur Basler Fasnacht im Februar oder März, wenn die Innenstadt drei Tage lang im Ausnahmezustand ist, und im Advent, wenn der Weihnachtsmarkt auf dem Barfüsserplatz und dem Münsterplatz Besucher aus der ganzen Region anzieht. Mehr zur Adventszeit steht in [Weihnachtsmärkte ab Flughafen Zürich](/blog/weihnachtsmaerkte-zuerich-basel-transfer-dezember), zur Fasnacht auf unserer [Eventseite](/events).",
+          "Besonders früh buchen sollten Sie zu drei Zeiten: während der [Art Basel](/events/art-basel-transfer) im Juni, zur Basler Fasnacht im Februar oder März, wenn die Innenstadt drei Tage lang im Ausnahmezustand ist, und im Advent, wenn der Weihnachtsmarkt auf dem Barfüsserplatz und dem Münsterplatz Besucher aus der ganzen Region anzieht. Mehr zur Adventszeit steht in [Weihnachtsmärkte ab Flughafen Zürich](/blog/weihnachtsmaerkte-zuerich-basel-transfer-dezember), zur Fasnacht auf unserer [Eventseite](/events).",
         ]},
         { h: "Transfer oder Zug? Eine ehrliche Einordnung", p: [
           "Der Zug vom Flughafen Zürich nach Basel SBB ist eine gute Verbindung, teils direkt, teils mit Umstieg in Zürich HB. Für Alleinreisende mit Handgepäck, die in Bahnhofsnähe übernachten, ist er oft die vernünftige Wahl.",
@@ -140,7 +140,7 @@ export const routePosts: BlogPost[] = [
           "Destinations across the border – Weil am Rhein with the Vitra Campus, Lörrach, Saint-Louis or EuroAirport – are driven to directly as well. For trips to Germany or France remember your ID; what applies at the border is explained in [From Zurich Airport to Germany or Austria](/blog/transfer-flughafen-zuerich-deutschland-oesterreich-grenze).",
         ]},
         { h: "Seasons and events", p: [
-          "Book particularly early at three times: during Art Basel in June, during Basel Fasnacht in February or March, when the city centre is in a state of exception for three days, and in Advent, when the Christmas market on Barfüsserplatz and Münsterplatz draws visitors from the whole region. More on the Advent season is in [Christmas markets from Zurich Airport](/blog/weihnachtsmaerkte-zuerich-basel-transfer-dezember), on Fasnacht on our [events page](/events).",
+          "Book particularly early at three times: during [Art Basel](/events/art-basel-transfer) in June, during Basel Fasnacht in February or March, when the city centre is in a state of exception for three days, and in Advent, when the Christmas market on Barfüsserplatz and Münsterplatz draws visitors from the whole region. More on the Advent season is in [Christmas markets from Zurich Airport](/blog/weihnachtsmaerkte-zuerich-basel-transfer-dezember), on Fasnacht on our [events page](/events).",
         ]},
         { h: "Transfer or train? An honest assessment", p: [
           "The train from Zurich Airport to Basel SBB is a good connection, partly direct, partly with a change at Zurich HB. For solo travellers with hand luggage staying near the station it is often the sensible choice.",

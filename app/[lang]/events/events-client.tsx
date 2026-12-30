@@ -7,6 +7,7 @@ import { tx } from "../../i18nX";
 import { pickL } from "../../i18n";
 import { useLang } from "../../providers";
 import { swissEvents, eventCats, type EventCat } from "../../eventsContent";
+import { eventPageForCard } from "../../eventPages";
 import { TopBar, SiteHeader, SiteFooter, FloatingButtons, PageHero } from "../../components";
 
 export default function EventsClient() {
@@ -57,7 +58,8 @@ export default function EventsClient() {
         <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((e) => {
             const name = typeof e.name === "string" ? e.name : pickL(e.name, lang);
-            const main = e.guide ? P(`/blog/${e.guide}`) : bookHref(e.city);
+            const page = eventPageForCard(e.slug);
+            const main = page ? P(`/events/${page.slug}`) : e.guide ? P(`/blog/${e.guide}`) : bookHref(e.city);
             return (
               <article
                 key={e.slug}
@@ -82,12 +84,17 @@ export default function EventsClient() {
                   </h2>
                   <p className="mt-2.5 flex-1 text-sm leading-relaxed text-stone-600">{pickL(e.desc, lang)}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
-                    {e.guide && (
+                    {page && (
+                      <a href={P(`/events/${page.slug}`)} className="underline-offset-4 hover:underline" style={{ color: C.pine, textDecorationColor: C.gold }}>
+                        {lang === "de" ? `Termine & Transfer ${page.year}` : `Dates & transfer ${page.year}`}
+                      </a>
+                    )}
+                    {e.guide && !page && (
                       <a href={P(`/blog/${e.guide}`)} className="underline-offset-4 hover:underline" style={{ color: C.pine, textDecorationColor: C.gold }}>
                         {lang === "de" ? "Anreise-Guide lesen" : "Read the travel guide"}
                       </a>
                     )}
-                    <a href={bookHref(e.city)} className="flex items-center gap-2 underline-offset-4 hover:underline" style={{ color: e.guide ? C.goldText : C.pine, textDecorationColor: C.gold }}>
+                    <a href={bookHref(e.city)} className="flex items-center gap-2 underline-offset-4 hover:underline" style={{ color: e.guide || page ? C.goldText : C.pine, textDecorationColor: C.gold }}>
                       {E.book}
                       <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </a>

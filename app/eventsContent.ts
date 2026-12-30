@@ -62,6 +62,13 @@ export const swissEvents: SwissEvent[] = [
     desc: { de: "Akustische Livemusik am Fuss des Matterhorns – Transfer bis Täsch, weiter geht's autofrei.", en: "Acoustic live music at the foot of the Matterhorn – transfer to Täsch, then car-free onwards." }, img: "/gallery/4.jpg" },
   { slug: "white-turf", name: "White Turf St. Moritz", cat: "sport", when: { de: "Februar", en: "February" }, city: "St. Moritz",
     desc: { de: "Elegante Pferderennen auf dem gefrorenen See von St. Moritz – standesgemäss vorfahren.", en: "Elegant horse racing on the frozen lake of St. Moritz – arrive in fitting style." }, img: "/gallery/3.jpg" },
+  // ── 2027 etkinlik transfer sayfaları (eventPages.ts) ──
+  { slug: "snow-polo", name: "Snow Polo World Cup St. Moritz", cat: "sport", when: { de: "Januar", en: "January" }, city: "St. Moritz",
+    desc: { de: "High-Goal-Polo auf dem gefrorenen St. Moritzersee – Transfer über den Julierpass bis vor Ihr Hotel.", en: "High-goal polo on frozen Lake St. Moritz – transfer over the Julier Pass right to your hotel." }, img: "/gallery/3.jpg" },
+  { slug: "the-ice", name: "The I.C.E. St. Moritz", cat: "culture", when: { de: "Januar", en: "January" }, city: "St. Moritz",
+    desc: { de: "Concours d'Elegance mit klassischen Automobilen auf dem Eis – entspannt ins Engadin.", en: "A concours d'elegance of classic cars on the ice – a relaxed ride to the Engadine." }, img: "/gallery/3.jpg" },
+  { slug: "engadin-skimarathon", name: "Engadin Skimarathon", cat: "sport", when: { de: "März", en: "March" }, city: "St. Moritz",
+    desc: { de: "42 km von Maloja nach S-chanf – Transfer ins Engadin mit Langlaufski und Gepäck.", en: "42 km from Maloja to S-chanf – transfer to the Engadine with skis and luggage." }, img: "/gallery/3.jpg" },
   // ── Blog rehberi olan kış/sezon etkinlikleri ──
   { slug: "spengler-cup", name: "Spengler Cup Davos", cat: "sport", when: { de: "26.–31. Dezember", en: "26–31 December" }, city: "Davos",
     desc: { de: "Das traditionsreichste Eishockeyturnier der Welt zwischen Weihnachten und Silvester – Transfer bis vor die Eishalle oder ins Hotel.", en: "The world's most traditional ice hockey tournament between Christmas and New Year – transfer right to the arena or your hotel." }, img: "/gallery/10.jpg",
