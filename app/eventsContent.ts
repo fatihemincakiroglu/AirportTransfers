@@ -69,6 +69,10 @@ export const swissEvents: SwissEvent[] = [
     desc: { de: "Concours d'Elegance mit klassischen Automobilen auf dem Eis – entspannt ins Engadin.", en: "A concours d'elegance of classic cars on the ice – a relaxed ride to the Engadine." }, img: "/gallery/3.jpg" },
   { slug: "engadin-skimarathon", name: "Engadin Skimarathon", cat: "sport", when: { de: "März", en: "March" }, city: "St. Moritz",
     desc: { de: "42 km von Maloja nach S-chanf – Transfer ins Engadin mit Langlaufski und Gepäck.", en: "42 km from Maloja to S-chanf – transfer to the Engadine with skis and luggage." }, img: "/gallery/3.jpg" },
+  { slug: "watches-wonders", name: "Watches and Wonders Geneva", cat: "business", when: { de: "April", en: "April" }, city: "Genf",
+    desc: { de: "Die wichtigste Uhrenmesse der Welt im Palexpo – Transfer ab Flughafen Zürich bis zur Messe oder ins Hotel.", en: "The world's leading watch fair at Palexpo – transfer from Zurich Airport to the fair or your hotel." }, img: "/gallery/13.jpg" },
+  { slug: "omega-masters", name: "Omega European Masters", cat: "sport", when: { de: "September", en: "September" }, city: "Crans-Montana",
+    desc: { de: "Golf auf dem Sonnenplateau von Crans-Montana – Transfer mit Golfgepäck bis zum Club.", en: "Golf on the sunny plateau of Crans-Montana – transfer with golf bags right to the club." }, img: "/gallery/16.jpg" },
   // ── Blog rehberi olan kış/sezon etkinlikleri ──
   { slug: "spengler-cup", name: "Spengler Cup Davos", cat: "sport", when: { de: "26.–31. Dezember", en: "26–31 December" }, city: "Davos",
     desc: { de: "Das traditionsreichste Eishockeyturnier der Welt zwischen Weihnachten und Silvester – Transfer bis vor die Eishalle oder ins Hotel.", en: "The world's most traditional ice hockey tournament between Christmas and New Year – transfer right to the arena or your hotel." }, img: "/gallery/10.jpg",

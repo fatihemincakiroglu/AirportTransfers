@@ -5,6 +5,8 @@
 //   The I.C.E.: stmoritz.com + myswitzerland.com · White Turf: stmoritz.com + myswitzerland.com
 //   Engadin Skimarathon: graubuenden.ch + myswitzerland.com · Art Basel: basel.com + artbasel.com
 //   Zurich Film Festival: zff.com + zuerich.com
+//   Watches and Wonders: watchesandwonders.com + geneve.com · Zermatt Unplugged: zermatt.swiss
+//   Montreux Jazz: vaud.ch + myswitzerland.com · Omega European Masters: valais.ch + myswitzerland.com
 //  Her yıl yalnızca tarihler (start/end, dates) ve yıl geçen metinler güncellenir; adresler sabit kalır.
 //  Fiyatlar config'ten gelir (routeKey + etkinlik başlangıç tarihi → dönemsel fiyat dahil).
 // ─────────────────────────────────────────────────────────────
@@ -621,6 +623,326 @@ export const eventPages: EventPage[] = [
         ["How long is the drive from the airport to Sechseläutenplatz?", "Around 20 minutes for about 12 km without traffic."],
         ["Can you drive us to the green carpet?", "We drive as close to Sechseläutenplatz as permitted and agree the exact drop-off point with you."],
         ["Do you offer a driver for the whole evening?", "Yes, with our hourly chauffeur service the driver waits and takes you to further appointments."],
+      ],
+    },
+  },
+  // ───────────────────────── Watches and Wonders ─────────────────────────
+  {
+    slug: "watches-and-wonders-geneva-transfer",
+    name: "Watches and Wonders Geneva",
+    card: "watches-wonders",
+    year: 2027,
+    start: "2027-04-05",
+    end: "2027-04-11",
+    bookTo: "Genf",
+    routeKey: R("geneva"),
+    calcTo: "Palexpo, Grand-Saconnex, Genf",
+    calcCoords: { lat: 46.2344, lon: 6.1176 },
+    img: "/gallery/13.jpg",
+    related: [R("geneva"), R("lausanne"), R("montreux")],
+    guides: ["genf-oder-zuerich-flughafen-alpen"],
+    de: {
+      h1: "Watches and Wonders Geneva 2027: Transfer ab Flughafen Zürich",
+      title: "Watches and Wonders 2027 Transfer ab Zürich",
+      description: "Transfer vom Flughafen Zürich nach Genf zu Watches and Wonders 2027 (5.–11. April) – bis zum Palexpo oder Hotel. Mercedes E-, V- oder S-Klasse.",
+      teaser: "Watches and Wonders Geneva findet vom 5. bis 11. April 2027 im Palexpo und in der Genfer Innenstadt statt. Landen Sie in Zürich? Wir fahren Sie ohne Umsteigen direkt zur Messe oder zu Ihrem Hotel in Genf.",
+      intro: [
+        "Watches and Wonders ist die wichtigste Uhrenmesse der Welt. 2027 dauert sie erstmals eine ganze Woche von Montag bis Sonntag: Zuerst kommen Händler, Presse und Fachleute, danach öffnet der Salon an drei Tagen für das Publikum. Parallel zeigt das Programm «In The City» Uhrmacherei in der ganzen Stadt.",
+        "Viele Gäste aus Übersee und Asien landen in Zürich, weil dort mehr Langstreckenflüge ankommen, oder verbinden die Messe mit Terminen in der Deutschschweiz. Mit einem privaten Transfer reisen Sie ohne Umsteigen in Bern oder Lausanne – mit Gepäck und Musterkoffern im selben Fahrzeug.",
+      ],
+      dates: [
+        ["Messewoche 2027", "Montag, 5. bis Sonntag, 11. April 2027"],
+        ["Publikumstage", "Freitag, 9. bis Sonntag, 11. April 2027"],
+        ["Ort", "Palexpo, Grand-Saconnex (beim Flughafen Genf), und Genfer Innenstadt"],
+      ],
+      venue: "Palexpo Genf",
+      transfer: [
+        "Vom Flughafen Zürich nach Genf sind es rund 266 km über die A1; die Fahrt dauert etwa 3 Stunden. Das Palexpo liegt direkt neben dem Flughafen Genf, die Hotels in der Innenstadt erreichen Sie von dort in wenigen Minuten.",
+        "Für Termine während der Messewoche – zwischen Palexpo, Hotel, Boutiquen und Abendveranstaltungen – empfehlen wir unseren stundenweisen Chauffeurservice. Für Teams und Händlergruppen stellen wir mehrere Fahrzeuge bereit.",
+      ],
+      tips: [
+        "Hotels in Genf sind in der Messewoche früh ausgebucht – mit Fahrer können Sie auch in Lausanne oder am Genfersee wohnen.",
+        "Planen Sie für die Zufahrt zum Palexpo an den Publikumstagen mehr Zeit ein.",
+        "Für Musterkoffer und viel Gepäck eignet sich die Mercedes V-Klasse.",
+        "Tickets für die Publikumstage gibt es nur beim Veranstalter (watchesandwonders.com).",
+      ],
+      faq: [
+        ["Wann findet Watches and Wonders 2027 statt?", "Von Montag, 5. bis Sonntag, 11. April 2027 in Genf. Für das Publikum ist der Salon von Freitag, 9. bis Sonntag, 11. April geöffnet."],
+        ["Wie lange dauert die Fahrt vom Flughafen Zürich nach Genf?", "Rund 3 Stunden für etwa 266 km, je nach Verkehr am Genfersee."],
+        ["Fahren Sie direkt zum Palexpo?", "Ja, wir fahren Sie zum Palexpo, zu Ihrem Hotel in Genf oder zu jeder anderen Adresse in der Region."],
+        ["Kann ich einen Fahrer für die ganze Messewoche buchen?", "Ja, mit unserem stundenweisen Chauffeurservice, auch für mehrere Tage. Schreiben Sie uns Ihr Programm für ein Angebot."],
+      ],
+    },
+    en: {
+      h1: "Watches and Wonders Geneva 2027: transfer from Zurich Airport",
+      title: "Watches and Wonders 2027 Transfer from Zurich",
+      description: "Transfer from Zurich Airport to Geneva for Watches and Wonders 2027 (5–11 April) – to Palexpo or your hotel. Mercedes E, V or S-Class, fixed price.",
+      teaser: "Watches and Wonders Geneva takes place from 5 to 11 April 2027 at Palexpo and in central Geneva. Landing in Zurich? We drive you without changes straight to the fair or your hotel in Geneva.",
+      intro: [
+        "Watches and Wonders is the world's most important watch fair. In 2027 it runs for a full week from Monday to Sunday for the first time: retailers, press and professionals come first, then the Salon opens to the public for three days. In parallel, the 'In The City' programme brings watchmaking to the whole city.",
+        "Many guests from overseas and Asia land in Zurich, where more long-haul flights arrive, or combine the fair with meetings in German-speaking Switzerland. With a private transfer you travel without changing in Bern or Lausanne – with luggage and sample cases in the same vehicle.",
+      ],
+      dates: [
+        ["Fair week 2027", "Monday 5 to Sunday 11 April 2027"],
+        ["Public days", "Friday 9 to Sunday 11 April 2027"],
+        ["Venue", "Palexpo, Grand-Saconnex (next to Geneva Airport), and central Geneva"],
+      ],
+      venue: "Palexpo Geneva",
+      transfer: [
+        "It is around 266 km from Zurich Airport to Geneva via the A1; the drive takes about 3 hours. Palexpo is right next to Geneva Airport, and the city-centre hotels are a few minutes away.",
+        "For appointments during fair week – between Palexpo, hotel, boutiques and evening events – we recommend our hourly chauffeur service. For teams and retailer groups we provide several vehicles.",
+      ],
+      tips: [
+        "Geneva hotels sell out early in fair week – with a driver you can also stay in Lausanne or on Lake Geneva.",
+        "Allow extra time for the approach to Palexpo on the public days.",
+        "For sample cases and lots of luggage the Mercedes V-Class is ideal.",
+        "Tickets for the public days are only sold by the organiser (watchesandwonders.com).",
+      ],
+      faq: [
+        ["When is Watches and Wonders 2027?", "From Monday 5 to Sunday 11 April 2027 in Geneva. The Salon is open to the public from Friday 9 to Sunday 11 April."],
+        ["How long is the drive from Zurich Airport to Geneva?", "Around 3 hours for about 266 km, depending on traffic along Lake Geneva."],
+        ["Do you drive straight to Palexpo?", "Yes, we drive you to Palexpo, your hotel in Geneva or any other address in the region."],
+        ["Can I book a driver for the whole fair week?", "Yes, with our hourly chauffeur service, including over several days. Send us your schedule for a quote."],
+      ],
+    },
+  },
+
+  // ───────────────────────── Zermatt Unplugged ─────────────────────────
+  {
+    slug: "zermatt-unplugged-transfer",
+    name: "Zermatt Unplugged",
+    card: "zermatt-unplugged",
+    year: 2027,
+    start: "2027-04-06",
+    end: "2027-04-10",
+    bookTo: "Zermatt",
+    routeKey: R("zermatt"),
+    calcTo: "Zermatt",
+    img: "/gallery/4.jpg",
+    related: [R("zermatt"), R("saas-fee"), R("verbier")],
+    guides: ["zermatt-transfer-flughafen-zuerich-taesch-autofrei"],
+    de: {
+      h1: "Zermatt Unplugged 2027: Transfer ab Flughafen Zürich",
+      title: "Zermatt Unplugged 2027 Transfer ab Zürich",
+      description: "Transfer vom Flughafen Zürich nach Täsch zu Zermatt Unplugged 2027 (6.–10. April), weiter mit dem Shuttlezug ins autofreie Zermatt. Festpreis pro Fahrzeug.",
+      teaser: "Zermatt Unplugged findet vom 6. bis 10. April 2027 statt. Wir fahren Sie vom Flughafen Zürich bis zum Matterhorn Terminal Täsch – von dort bringt Sie der Shuttlezug in wenigen Minuten ins autofreie Zermatt.",
+      intro: [
+        "Fünf Tage, über 130 Konzerte auf 17 Bühnen und das Matterhorn als Kulisse: Seit 2007 verbindet Zermatt Unplugged akustische Musik mit Frühlingsschnee. Gespielt wird im Hauptzelt, in Bars, Hotels und auf dem Berg.",
+        "Zermatt selbst ist autofrei. Unsere Fahrt endet deshalb am Matterhorn Terminal in Täsch; dort steigen Sie mit Ihrem Gepäck direkt in den Shuttlezug nach Zermatt um. So reisen Sie ohne Umsteigen in Bern, Visp und Brig.",
+      ],
+      dates: [
+        ["Festival 2027", "Dienstag, 6. bis Samstag, 10. April 2027"],
+        ["Hauptbühne", "Zeltbühne, Bodmenstrasse 14, Zermatt"],
+        ["Tickets", "beim Festival (zermatt-unplugged.ch)"],
+      ],
+      venue: "Zermatt",
+      transfer: [
+        "Vom Flughafen Zürich nach Täsch rechnen wir rund 3½ Stunden – über Bern und den Autoverlad durch den Lötschberg nach Visp und weiter ins Mattertal. Ab Täsch fährt der Shuttlezug in rund 12 Minuten nach Zermatt.",
+        "Für die Rückfahrt holen wir Sie am Terminal in Täsch ab. Planen Sie dafür etwas Reserve für die Bahnfahrt von Zermatt nach Täsch ein.",
+      ],
+      tips: [
+        "Am Terminal Täsch stehen Gepäckwagen bereit; viele Hotels in Zermatt holen Gäste am Bahnhof mit Elektrotaxis ab.",
+        "Ostern fällt 2027 kurz vor das Festival – buchen Sie Ihren Transfer frühzeitig.",
+        "Für Gruppen mit Ski und Gepäck empfiehlt sich die Mercedes V-Klasse.",
+        "Planen Sie die Rückfahrt nach dem letzten Konzert lieber für den nächsten Morgen.",
+      ],
+      faq: [
+        ["Wann findet Zermatt Unplugged 2027 statt?", "Von Dienstag, 6. bis Samstag, 10. April 2027 in Zermatt."],
+        ["Kann man mit dem Auto nach Zermatt fahren?", "Nein, Zermatt ist autofrei. Wir fahren Sie bis Täsch; von dort fährt der Shuttlezug in rund 12 Minuten nach Zermatt."],
+        ["Wie lange dauert der Transfer vom Flughafen Zürich nach Täsch?", "Rund 3½ Stunden über Bern und den Lötschberg, je nach Verkehr und Wartezeit beim Autoverlad."],
+        ["Holen Sie uns für die Rückfahrt wieder ab?", "Ja, am Matterhorn Terminal in Täsch. Buchen Sie die Rückfahrt einfach als zweite Fahrt mit Täsch als Abholort."],
+      ],
+    },
+    en: {
+      h1: "Zermatt Unplugged 2027: transfer from Zurich Airport",
+      title: "Zermatt Unplugged 2027 Transfer from Zurich",
+      description: "Transfer from Zurich Airport to Täsch for Zermatt Unplugged 2027 (6–10 April), then the shuttle train into car-free Zermatt. Fixed price per vehicle.",
+      teaser: "Zermatt Unplugged takes place from 6 to 10 April 2027. We drive you from Zurich Airport to the Matterhorn Terminal Täsch – from there the shuttle train takes you into car-free Zermatt in a few minutes.",
+      intro: [
+        "Five days, more than 130 concerts on 17 stages and the Matterhorn as backdrop: since 2007 Zermatt Unplugged has combined acoustic music with spring snow. Concerts take place in the main tent, in bars, hotels and up on the mountain.",
+        "Zermatt itself is car-free, so our ride ends at the Matterhorn Terminal in Täsch, where you board the shuttle train to Zermatt with your luggage. That way you travel without changing in Bern, Visp and Brig.",
+      ],
+      dates: [
+        ["Festival 2027", "Tuesday 6 to Saturday 10 April 2027"],
+        ["Main stage", "Zeltbühne, Bodmenstrasse 14, Zermatt"],
+        ["Tickets", "from the festival (zermatt-unplugged.ch)"],
+      ],
+      venue: "Zermatt",
+      transfer: [
+        "From Zurich Airport to Täsch we allow around 3½ hours – via Bern and the car train through the Lötschberg to Visp and on into the Matter valley. From Täsch the shuttle train reaches Zermatt in about 12 minutes.",
+        "For the return we collect you at the terminal in Täsch. Allow a little extra time for the train from Zermatt to Täsch.",
+      ],
+      tips: [
+        "Luggage trolleys are available at Täsch terminal; many Zermatt hotels collect guests at the station by electric taxi.",
+        "Easter 2027 falls shortly before the festival – book your transfer early.",
+        "For groups with skis and luggage the Mercedes V-Class is ideal.",
+        "Plan the return trip for the morning after the last concert.",
+      ],
+      faq: [
+        ["When is Zermatt Unplugged 2027?", "From Tuesday 6 to Saturday 10 April 2027 in Zermatt."],
+        ["Can you drive to Zermatt?", "No, Zermatt is car-free. We drive you to Täsch; from there the shuttle train reaches Zermatt in about 12 minutes."],
+        ["How long is the transfer from Zurich Airport to Täsch?", "Around 3½ hours via Bern and the Lötschberg, depending on traffic and waiting time at the car train."],
+        ["Do you collect us for the return trip?", "Yes, at the Matterhorn Terminal in Täsch. Simply book the return as a second ride with Täsch as pickup."],
+      ],
+    },
+  },
+
+  // ───────────────────────── Montreux Jazz ─────────────────────────
+  {
+    slug: "montreux-jazz-festival-transfer",
+    name: "Montreux Jazz Festival",
+    card: "montreux-jazz",
+    year: 2027,
+    start: "2027-07-02",
+    end: "2027-07-17",
+    bookTo: "Montreux",
+    routeKey: R("montreux"),
+    calcTo: "Montreux",
+    img: "/gallery/7.jpg",
+    related: [R("montreux"), R("lausanne"), R("geneva")],
+    guides: [],
+    de: {
+      h1: "Montreux Jazz Festival 2027: Transfer ab Flughafen Zürich",
+      title: "Montreux Jazz Festival 2027 Transfer ab Zürich",
+      description: "Transfer vom Flughafen Zürich nach Montreux zum Montreux Jazz Festival 2027 (2.–17. Juli). Mercedes E-, V- oder S-Klasse zum Festpreis, bis vors Hotel.",
+      teaser: "Das 61. Montreux Jazz Festival findet vom 2. bis 17. Juli 2027 am Ufer des Genfersees statt. Wir bringen Sie vom Flughafen Zürich direkt nach Montreux – ohne Umsteigen und ohne Parkplatzsuche.",
+      intro: [
+        "1967 von Claude Nobs gegründet, ist das Montreux Jazz Festival heute eines der bekanntesten Musikfestivals der Welt. Rund 250'000 Besucherinnen und Besucher kommen jedes Jahr – zu den Konzerten im Montreux Music & Convention Centre und zu den vielen Gratisbühnen an den Quais.",
+        "Während der zwei Festivalwochen sind Parkplätze in Montreux knapp und die Züge voll. Mit einem privaten Transfer kommen Sie entspannt an: Ihr Chauffeur holt Sie am Flughafen Zürich ab und fährt Sie bis vor Ihr Hotel an der Riviera.",
+      ],
+      dates: [
+        ["Festival 2027", "Freitag, 2. bis Samstag, 17. Juli 2027"],
+        ["Hauptspielorte", "Montreux Music & Convention Centre (2m2c), Avenue Claude Nobs 5, und die Quais"],
+        ["Tickets", "beim Festival (montreuxjazzfestival.com)"],
+      ],
+      venue: "Montreux, 2m2c",
+      transfer: [
+        "Vom Flughafen Zürich nach Montreux sind es rund 244 km über Bern und Vevey; die Fahrt dauert etwa 2 Stunden 40 Minuten. Wir fahren Sie zu Ihrem Hotel in Montreux, Vevey oder an der ganzen Riviera.",
+        "Für Konzertabende bietet sich unser stundenweiser Chauffeurservice an: Der Fahrer bringt Sie zum Konzert und holt Sie danach wieder ab – auch spätabends.",
+      ],
+      tips: [
+        "Hotels an der Riviera sind während des Festivals früh ausgebucht – auch Lausanne liegt mit Fahrer nahe.",
+        "Viele Konzerte enden spät: Planen Sie die Rückfahrt zum Flughafen erst am nächsten Tag.",
+        "Für Gruppen bietet die Mercedes V-Klasse bis zu sieben Plätze.",
+        "Die Gratisbühnen an den Quais brauchen kein Ticket – ideal für einen zusätzlichen Abend.",
+      ],
+      faq: [
+        ["Wann findet das Montreux Jazz Festival 2027 statt?", "Vom Freitag, 2. bis Samstag, 17. Juli 2027 – es ist die 61. Ausgabe."],
+        ["Wie lange dauert die Fahrt vom Flughafen Zürich nach Montreux?", "Rund 2 Stunden 40 Minuten für etwa 244 km, je nach Verkehr."],
+        ["Holen Sie uns nach dem Konzert ab?", "Ja, mit unserem stundenweisen Chauffeurservice oder als Einzelfahrt zur vereinbarten Zeit."],
+        ["Fahren Sie auch nach Vevey oder Lausanne?", "Ja, zu jeder Adresse am Genfersee zum Kilometerpreis der jeweiligen Strecke."],
+      ],
+    },
+    en: {
+      h1: "Montreux Jazz Festival 2027: transfer from Zurich Airport",
+      title: "Montreux Jazz Festival 2027 Transfer from Zurich",
+      description: "Transfer from Zurich Airport to Montreux for the Montreux Jazz Festival 2027 (2–17 July). Mercedes E, V or S-Class at a fixed price, to your hotel.",
+      teaser: "The 61st Montreux Jazz Festival takes place on the shores of Lake Geneva from 2 to 17 July 2027. We drive you from Zurich Airport straight to Montreux – no changes, no hunting for parking.",
+      intro: [
+        "Founded by Claude Nobs in 1967, the Montreux Jazz Festival is today one of the world's best-known music festivals. Around 250,000 visitors come every year – for concerts at the Montreux Music & Convention Centre and the many free stages along the quays.",
+        "During the two festival weeks, parking in Montreux is scarce and trains are full. With a private transfer you arrive relaxed: your chauffeur collects you at Zurich Airport and drives you to your hotel on the Riviera.",
+      ],
+      dates: [
+        ["Festival 2027", "Friday 2 to Saturday 17 July 2027"],
+        ["Main venues", "Montreux Music & Convention Centre (2m2c), Avenue Claude Nobs 5, and the quays"],
+        ["Tickets", "from the festival (montreuxjazzfestival.com)"],
+      ],
+      venue: "Montreux, 2m2c",
+      transfer: [
+        "It is around 244 km from Zurich Airport to Montreux via Bern and Vevey; the drive takes about 2 hours 40 minutes. We drive you to your hotel in Montreux, Vevey or anywhere on the Riviera.",
+        "For concert evenings our hourly chauffeur service is ideal: the driver takes you to the concert and picks you up afterwards – late at night too.",
+      ],
+      tips: [
+        "Riviera hotels sell out early during the festival – with a driver, Lausanne is close too.",
+        "Many concerts end late: plan the airport run for the next day.",
+        "For groups the Mercedes V-Class seats up to seven.",
+        "The free stages on the quays need no ticket – ideal for an extra evening.",
+      ],
+      faq: [
+        ["When is the Montreux Jazz Festival 2027?", "From Friday 2 to Saturday 17 July 2027 – it is the 61st edition."],
+        ["How long is the drive from Zurich Airport to Montreux?", "Around 2 hours 40 minutes for about 244 km, depending on traffic."],
+        ["Do you pick us up after the concert?", "Yes, with our hourly chauffeur service or as a single ride at the agreed time."],
+        ["Do you also drive to Vevey or Lausanne?", "Yes, to any address on Lake Geneva at the kilometre price for that route."],
+      ],
+    },
+  },
+
+  // ───────────────────────── Omega European Masters ─────────────────────────
+  {
+    slug: "omega-european-masters-transfer",
+    name: "Omega European Masters",
+    card: "omega-masters",
+    year: 2027,
+    start: "2027-09-02",
+    end: "2027-09-05",
+    bookTo: "Crans-Montana",
+    routeKey: R("crans-montana"),
+    calcTo: "Crans-Montana",
+    img: "/gallery/16.jpg",
+    related: [R("crans-montana"), R("sion"), R("leukerbad")],
+    guides: [],
+    de: {
+      h1: "Omega European Masters 2027: Transfer ab Flughafen Zürich",
+      title: "Omega European Masters 2027 Transfer ab Zürich",
+      description: "Transfer vom Flughafen Zürich nach Crans-Montana zum Omega European Masters 2027 (2.–5. September). Golfgepäck inklusive, Mercedes E-, V- oder S-Klasse.",
+      teaser: "Das Omega European Masters findet vom 2. bis 5. September 2027 im Golf-Club Crans-sur-Sierre statt. Wir fahren Sie und Ihr Golfgepäck vom Flughafen Zürich direkt nach Crans-Montana.",
+      intro: [
+        "Seit Jahrzehnten trifft sich die European Tour im Spätsommer auf dem Sonnenplateau von Crans-Montana. Vier Turniertage, ein Pro-Am und das «Matterhorn Village» machen das Omega European Masters zu einem der stimmungsvollsten Golfturniere Europas – mit Blick vom Matterhorn bis zum Mont Blanc.",
+        "Golfbags passen nicht in jeden Zug ohne Umsteigen – in unsere Fahrzeuge schon. Ihr Chauffeur holt Sie am Flughafen Zürich ab und bringt Sie bis vor Ihr Hotel oder direkt zum Golfplatz.",
+      ],
+      dates: [
+        ["Turnier 2027", "Donnerstag, 2. bis Sonntag, 5. September 2027"],
+        ["Ort", "Golf-Club Crans-sur-Sierre, Rue du Prado 20, Crans-Montana"],
+        ["Tickets", "beim Veranstalter (omegaeuropeanmasters.com)"],
+      ],
+      venue: "Golf-Club Crans-sur-Sierre",
+      transfer: [
+        "Je nach Verkehrslage fährt Ihr Chauffeur über Lausanne und das Rhonetal oder nimmt den Autoverlad durch den Lötschberg; ab Sierre geht es hinauf aufs Plateau. Rechnen Sie mit rund 3 bis 3½ Stunden.",
+        "Golfbags reisen kostenlos mit. Für Gruppen mit mehreren Bags empfehlen wir die Mercedes V-Klasse; für Wege zwischen Hotel, Golfplatz und Abendanlässen den stundenweisen Chauffeurservice.",
+      ],
+      tips: [
+        "Hotels in Crans-Montana sind in der Turnierwoche schnell ausgebucht – buchen Sie Unterkunft und Transfer früh.",
+        "Melden Sie die Anzahl Golfbags bei der Buchung an.",
+        "Der Turniersonntag ist der Hauptreisetag: Planen Sie die Rückfahrt zum Flughafen eher für Montag.",
+        "Für Repräsentationsfahrten bietet sich die Mercedes S-Klasse an.",
+      ],
+      faq: [
+        ["Wann findet das Omega European Masters 2027 statt?", "Von Donnerstag, 2. bis Sonntag, 5. September 2027 im Golf-Club Crans-sur-Sierre in Crans-Montana."],
+        ["Wie lange dauert der Transfer vom Flughafen Zürich nach Crans-Montana?", "Rund 3 bis 3½ Stunden, je nach Route über Lausanne oder den Lötschberg und nach Verkehr."],
+        ["Kann ich meine Golfausrüstung mitnehmen?", "Ja, Golfbags reisen kostenlos mit. Für mehrere Bags wählen Sie die V-Klasse."],
+        ["Fahren Sie direkt zum Golfplatz?", "Ja, zum Golf-Club Crans-sur-Sierre oder zu jeder Adresse in Crans-Montana."],
+      ],
+    },
+    en: {
+      h1: "Omega European Masters 2027: transfer from Zurich Airport",
+      title: "Omega European Masters 2027 Transfer from Zurich",
+      description: "Transfer from Zurich Airport to Crans-Montana for the Omega European Masters 2027 (2–5 September). Golf bags included, Mercedes E, V or S-Class.",
+      teaser: "The Omega European Masters takes place at Golf-Club Crans-sur-Sierre from 2 to 5 September 2027. We drive you and your golf bags from Zurich Airport straight to Crans-Montana.",
+      intro: [
+        "For decades the European Tour has met in late summer on the sunny plateau of Crans-Montana. Four tournament days, a Pro-Am and the 'Matterhorn Village' make the Omega European Masters one of Europe's most atmospheric golf events – with views from the Matterhorn to Mont Blanc.",
+        "Golf bags don't fit on every train without changes – but they fit in our vehicles. Your chauffeur collects you at Zurich Airport and brings you to your hotel or straight to the course.",
+      ],
+      dates: [
+        ["Tournament 2027", "Thursday 2 to Sunday 5 September 2027"],
+        ["Venue", "Golf-Club Crans-sur-Sierre, Rue du Prado 20, Crans-Montana"],
+        ["Tickets", "from the organiser (omegaeuropeanmasters.com)"],
+      ],
+      venue: "Golf-Club Crans-sur-Sierre",
+      transfer: [
+        "Depending on traffic your chauffeur drives via Lausanne and the Rhône valley or takes the car train through the Lötschberg; from Sierre the road climbs to the plateau. Allow around 3 to 3½ hours.",
+        "Golf bags travel free. For groups with several bags we recommend the Mercedes V-Class, and for trips between hotel, course and evening events our hourly chauffeur service.",
+      ],
+      tips: [
+        "Crans-Montana hotels sell out fast in tournament week – book accommodation and transfer early.",
+        "Tell us the number of golf bags when you book.",
+        "Tournament Sunday is the main travel day: plan the airport run for Monday if you can.",
+        "The Mercedes S-Class suits representative trips.",
+      ],
+      faq: [
+        ["When is the Omega European Masters 2027?", "From Thursday 2 to Sunday 5 September 2027 at Golf-Club Crans-sur-Sierre in Crans-Montana."],
+        ["How long is the transfer from Zurich Airport to Crans-Montana?", "Around 3 to 3½ hours, depending on the route via Lausanne or the Lötschberg and on traffic."],
+        ["Can I bring my golf equipment?", "Yes, golf bags travel free. For several bags choose the V-Class."],
+        ["Do you drive straight to the golf course?", "Yes, to Golf-Club Crans-sur-Sierre or any address in Crans-Montana."],
       ],
     },
   },
