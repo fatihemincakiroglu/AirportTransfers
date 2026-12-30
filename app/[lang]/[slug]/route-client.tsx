@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import { useMemo, useState } from "react";
 
-import { C, routes, fleet, KM_RATE, transferPrice, isNightTime, airportName } from "../../config";
+import { C, routes, fleet, KM_RATE, routeTripPrice, isNightTime, airportName } from "../../config";
 import { t } from "../../i18n";
 import type { PostTeaser } from "../../blogTaxonomy";
 import { useLang } from "../../providers";
@@ -39,7 +39,7 @@ export default function RouteClient({ slug, guides, hotels }: { slug: string; gu
   const route = useMemo(() => routes.find((r) => r.slug === slug), [slug]);
 
   // Sabit rota: güzergâh ve mesafe belli, fiyat burada araç başına gösterilir.
-  // Hesap rezervasyon sayfası ve sunucuyla aynıdır (transferPrice: km tarifesi + gece zammı).
+  // Hesap rezervasyon sayfası ve sunucuyla aynıdır (routeTripPrice: sabit/dönemsel fiyat ya da km tarifesi + gece zammı).
   const [reversed, setReversed] = useState(false);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -71,8 +71,9 @@ export default function RouteClient({ slug, guides, hotels }: { slug: string; gu
 
   const sorted = [...fleet].sort((a, b) => KM_RATE[a.id] - KM_RATE[b.id]);
   const AIRPORT = airportName(lang, true);
-  const night = isNightTime(time); // 00:00–06:00 gece tarifesi
-  const priceOf = (id: (typeof fleet)[number]["id"]) => transferPrice(route.km, id, time || null);
+  // 00:00–06:00 gece tarifesi (sabit/dönemsel fiyatta zam yok)
+  const night = isNightTime(time) && routeTripPrice(route, "business_class_e", time, date || null) !== routeTripPrice(route, "business_class_e", null, date || null);
+  const priceOf = (id: (typeof fleet)[number]["id"]) => routeTripPrice(route, id, time || null, date || null);
   const chf = (n: number) => `CHF ${n.toFixed(2)}`;
 
   /** Rezervasyon sayfasına ön-doldurulmuş geçiş; tarih+saat varsa doğrudan araç adımı açılır */
@@ -163,7 +164,7 @@ export default function RouteClient({ slug, guides, hotels }: { slug: string; gu
                   {lang === "de" ? "Festpreis ab" : "Fixed price from"}
                 </p>
                 <p className="font-display text-4xl font-semibold leading-none" style={{ color: C.pine }}>
-                  {chf(transferPrice(route.km, "business_class_e"))}
+                  {chf(routeTripPrice(route, "business_class_e"))}
                 </p>
                 <p className="mt-1 text-xs text-stone-500">
                   {fleet[0].car} · {lang === "de" ? `bis ${fleet[0].pax} Personen` : `up to ${fleet[0].pax} passengers`}
@@ -171,11 +172,11 @@ export default function RouteClient({ slug, guides, hotels }: { slug: string; gu
               </div>
               <p className="text-xs leading-snug text-stone-600">
                 <b style={{ color: C.pine }}>{fleet[1].car}</b> {lang === "de" ? `(bis ${fleet[1].pax} Personen):` : `(up to ${fleet[1].pax} passengers):`}{" "}
-                {chf(transferPrice(route.km, "business_family_v"))}
+                {chf(routeTripPrice(route, "business_family_v"))}
                 <br />
                 {lang === "de"
-                  ? `≈ CHF ${Math.round(transferPrice(route.km, "business_family_v") / fleet[1].pax)} pro Person bei ${fleet[1].pax} Personen`
-                  : `≈ CHF ${Math.round(transferPrice(route.km, "business_family_v") / fleet[1].pax)} per person for ${fleet[1].pax}`}
+                  ? `≈ CHF ${Math.round(routeTripPrice(route, "business_family_v") / fleet[1].pax)} pro Person bei ${fleet[1].pax} Personen`
+                  : `≈ CHF ${Math.round(routeTripPrice(route, "business_family_v") / fleet[1].pax)} per person for ${fleet[1].pax}`}
               </p>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2">

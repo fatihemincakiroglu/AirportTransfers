@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hotels, findHotel, hotelRegions } from "../../../hotels";
-import { routes, transferPrice, WHATSAPP_NUMBER } from "../../../config";
+import { routes, routeTripPrice, WHATSAPP_NUMBER } from "../../../config";
 import { blogPosts } from "../../../blogContent";
 import { teaserOf } from "../../../blogTaxonomy";
 import { langAlternates, localizePath } from "../../../paths";
@@ -60,7 +60,7 @@ export default async function Page({ params }: Params) {
     min: route?.min ?? h.min ?? null,
     approx: !route,
     route: route ? { key: route.slug, name: typeof route.to === "string" ? route.to : route.to[l] } : null,
-    fromPrice: route ? transferPrice(route.km, "business_class_e") : null,
+    fromPrice: route ? routeTripPrice(route, "business_class_e") : null,
     content: c,
     guides: h.guides
       .map((s) => blogPosts.find((p) => p.slug === s))

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hotels, hotelRegions } from "../../hotels";
-import { routes, transferPrice } from "../../config";
+import { routes, routeTripPrice } from "../../config";
 import { langAlternates, localizePath } from "../../paths";
 import HotelsClient, { type HotelCard } from "./hotels-client";
 
@@ -34,7 +34,7 @@ export default async function Page({ params }: Params) {
       const route = h.routeKey ? routes.find((x) => x.slug === h.routeKey) : undefined;
       return {
         slug: h.slug, name: h.name, place: h.place, img: h.img, teaser: h[l].teaser,
-        fromPrice: route ? transferPrice(route.km, "business_class_e") : null,
+        fromPrice: route ? routeTripPrice(route, "business_class_e") : null,
       };
     }),
   })).filter((g) => g.items.length);

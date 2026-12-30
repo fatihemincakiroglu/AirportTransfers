@@ -122,6 +122,15 @@ export function hourlyPrice(hours: number, vehicle: VehicleId, time?: string | n
   return Math.ceil(p / HOURLY.roundUpTo) * HOURLY.roundUpTo;
 }
 
+/**
+ * Sabit rota sayfası fiyatı — rezervasyon ve sunucu ile aynı kural: (dönemsel) sabit fiyat varsa o, yoksa km tarifesi.
+ * Rota ve otel sayfaları bunu kullanır; böylece araç seçiminden önce ve sonra aynı fiyat görünür.
+ */
+export function routeTripPrice(r: { to: LocalName; km: number }, vehicle: VehicleId, time?: string | null, date?: string | null): number {
+  const place = typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`;
+  return fixedPrice(place, vehicle, date) ?? transferPrice(r.km, vehicle, time);
+}
+
 /** Sabit rotanın gündüz Business Class fiyatı ("ab CHF …") */
 export const routeBasePrice = (km: number) => transferPrice(km, "business_class_e");
 
@@ -132,17 +141,9 @@ export const routeBasePrice = (km: number) => transferPrice(km, "business_class_
 //  (veya alternatif adlarının) herhangi bir parçasıyla eşleşir.
 //  S-Class bu tabloda yoktur → mesafe tarifesi aynen uygulanır.
 // ─────────────────────────────────────────────────────────────
+// 30.12.2026: Interlaken, Grindelwald, St. Moritz, Davos, Zermatt, Verbier, Genf, Lausanne, Lugano ve Engelberg
+// bu tablodan çıkarıldı → rota sayfasındaki km fiyatı her yerde geçerli (sayfa = rezervasyon = ödeme).
 export const FIXED_PRICES: { names: string[]; business_class_e: number; business_family_v: number }[] = [
-  { names: ["Interlaken"], business_class_e: 410, business_family_v: 450 },
-  { names: ["Grindelwald"], business_class_e: 440, business_family_v: 510 },
-  { names: ["St. Moritz"], business_class_e: 599, business_family_v: 665 },
-  { names: ["Davos"], business_class_e: 420, business_family_v: 495 },
-  { names: ["Zermatt", "Täsch"], business_class_e: 779, business_family_v: 869 },
-  { names: ["Verbier"], business_class_e: 849, business_family_v: 949 },
-  { names: ["Genf", "Geneva", "Genève", "Cenevre"], business_class_e: 799, business_family_v: 899 },
-  { names: ["Lausanne", "Lozan"], business_class_e: 599, business_family_v: 669 },
-  { names: ["Lugano"], business_class_e: 545, business_family_v: 609 },
-  { names: ["Engelberg"], business_class_e: 329, business_family_v: 369 },
   { names: ["Laax"], business_class_e: 449, business_family_v: 499 },
   { names: ["Saas-Fee"], business_class_e: 749, business_family_v: 839 },
   { names: ["Lenzerheide"], business_class_e: 429, business_family_v: 479 },
