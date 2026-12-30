@@ -583,7 +583,7 @@ export const hotels: Hotel[] = [
     region: "oberland",
     address: "Gstaad Palace, Palacestrasse 1, 3780 Gstaad",
     lat: 46.4757, lon: 7.2886,
-    km: 200, min: 165,
+    routeKey: R("gstaad"),
     img: "/gallery/16.jpg",
     guides: ["skigebiete-ab-flughafen-zuerich-fahrzeit-transfer", "wie-viele-koffer-passen-e-klasse-v-klasse-s-klasse", "wann-losfahren-zum-flughafen-zuerich-abholzeit-berechnen"],
     de: {
@@ -634,7 +634,7 @@ export const hotels: Hotel[] = [
     region: "oberland",
     address: "The Alpina Gstaad, Alpinastrasse 23, 3780 Gstaad",
     lat: 46.479, lon: 7.281,
-    km: 200, min: 165,
+    routeKey: R("gstaad"),
     img: "/gallery/16.jpg",
     guides: ["skigebiete-ab-flughafen-zuerich-fahrzeit-transfer", "mit-kindern-reisen-kindersitze-schweiz", "wie-viele-koffer-passen-e-klasse-v-klasse-s-klasse"],
     de: {
@@ -738,7 +738,7 @@ export const hotels: Hotel[] = [
     region: "alps",
     address: "The Chedi Andermatt, Gotthardstrasse 4, 6490 Andermatt",
     lat: 46.6366, lon: 8.5937,
-    km: 112, min: 100,
+    routeKey: R("andermatt"),
     img: "/gallery/15.jpg",
     guides: ["skigebiete-ab-flughafen-zuerich-fahrzeit-transfer", "wintersaison-ski-transfers-schweiz", "jungfraujoch-titlis-pilatus-vergleich"],
     de: {

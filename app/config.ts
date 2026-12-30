@@ -2,6 +2,8 @@
 //  TEK AYAR DOSYASI — iletişim bilgilerini sadece burada değiştir
 // ─────────────────────────────────────────────────────────────
 // Sitenin tam adresi — kendi domainini bağlayınca burayı güncelle:
+import { ALPINE_ROUTE_DATA } from "./routeDataAlpine";
+
 export const SITE_URL = "https://zrhairporttaxi.ch";
 
 /** Marka adı — meta, yapısal veri ve footer'da kullanılır */
@@ -149,7 +151,7 @@ export const FIXED_PRICES: { names: string[]; business_class_e: number; business
   { names: ["Lenzerheide"], business_class_e: 429, business_family_v: 479 },
   { names: ["Andermatt"], business_class_e: 339, business_family_v: 373 },
   { names: ["St. Anton am Arlberg", "St. Anton"], business_class_e: 549, business_family_v: 599 },
-  { names: ["Lech am Arlberg", "Lech"], business_class_e: 549, business_family_v: 599 },
+  { names: ["Lech am Arlberg"], business_class_e: 549, business_family_v: 599 },
   { names: ["Ischgl"], business_class_e: 699, business_family_v: 789 },
 ];
 
@@ -224,7 +226,7 @@ const ROUTE_DATA: { slug: string; to: LocalName; km: number; min: number; img: s
 ];
 /** Sabit rotalar — price = gündüz Business Class fiyatı, km'den türer (transferPrice) */
 export const routes: { slug: string; to: LocalName; km: number; min: number; price: number; img: string }[] =
-  ROUTE_DATA.map((r) => ({
+  [...ROUTE_DATA, ...ALPINE_ROUTE_DATA].map((r) => ({
     ...r,
     // Tek fiyat tablosunda varsa sabit Business Class fiyatı, yoksa mesafe tarifesi
     price: fixedPrice(typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`, "business_class_e") ?? routeBasePrice(r.km),

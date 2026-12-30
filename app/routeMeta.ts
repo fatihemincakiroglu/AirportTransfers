@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { routes } from "./config";
+import { alpineRouteMeta } from "./routeContentAlpine";
 
 export type RouteMeta = { title: string; description: string };
 
@@ -135,3 +136,6 @@ export function getRouteMeta(slug: string, lang: "de" | "en"): RouteMeta | undef
     : `Zurich Airport to ${city} Taxi & Private Transfer | Fixed Price`;
   return { title, description: r ? m.description.replaceAll("{DUR}", shortDur(r.min, lang)) : m.description };
 }
+
+// 36 alp rotası (routeContentAlpine.ts)
+Object.assign(routeMeta, alpineRouteMeta);

@@ -13,6 +13,7 @@ export type RouteContent = {
 };
 
 import { routes, fleet, chfText, NIGHT_SURCHARGE_TRANSFER, type LocalName } from "./config";
+import { alpineRouteContent } from "./routeContentAlpine";
 
 const nameOf = (n: LocalName, lang: "de" | "en") => (typeof n === "string" ? n : n[lang]);
 /** Süre metni: 55 → "55 Minuten", 70 → "1 Stunde 10 Minuten", 125 → "2 hours 5 minutes" */
@@ -68,7 +69,7 @@ export function getRouteContent(slug: string, lang: "de" | "en"): RouteContent |
   if (!c) return undefined;
   const r = routes.find((x) => x.slug === slug);
   // {PRICE} ve {DUR} yer tutucuları config'teki fiyat ve süreden doldurulur (metin rakamla çelişmez)
-  const fill = (t: string) => (r ? t.replaceAll("{PRICE}", chfText(r.price)).replaceAll("{DUR}", dur(r.min, lang)) : t);
+  const fill = (t: string) => (r ? t.replaceAll("{PRICE}", chfText(r.price)).replaceAll("{DUR}", dur(r.min, lang)).replaceAll("{KM}", String(Math.round(r.km))) : t);
   return {
     intro: c.intro.map(fill),
     aboutTitle: c.aboutTitle,
@@ -903,3 +904,6 @@ export const routeContent: Record<string, { de: RouteContent; en: RouteContent }
     },
   },
 };
+
+// 36 alp rotası (routeContentAlpine.ts)
+Object.assign(routeContent, alpineRouteContent);
