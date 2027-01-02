@@ -11,7 +11,7 @@ export default async function Page() {
   await ensureSchema();
   const rows = (await sql`
     SELECT id, ref, lang, channel, pickup, dropoff, ride_date, ride_time, pax, vehicle, price, payment, payment_status,
-           first_name, last_name, email, phone, created_at
+           first_name, last_name, email, phone, created_at, visitor_ip, visitor_country
     FROM bookings
     WHERE NOT (COALESCE(first_name, '') <> '' AND COALESCE(last_name, '') <> '' AND COALESCE(email, '') <> '' AND COALESCE(phone, '') <> '')
       AND status = 'new'

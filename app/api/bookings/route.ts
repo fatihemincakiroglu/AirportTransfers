@@ -99,6 +99,12 @@ export async function POST(req: NextRequest) {
 
     // Reklam tıklama kimliği (gclid/gbraid/wbraid) — offline dönüşüm yüklemesi için (taslakta da: ilk değer korunur)
     await saveClickIds(ref, b);
+    // Gönderenin IP'si ve ülkesi — ilk değer korunur (panel: Yarım Kalanlar'da tekrar tespiti)
+    try {
+      const vip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim().slice(0, 64) || null;
+      const vcc = req.headers.get("x-vercel-ip-country")?.slice(0, 4) || null;
+      if (vip || vcc) await sql`UPDATE bookings SET visitor_ip = COALESCE(visitor_ip, ${vip}), visitor_country = COALESCE(visitor_country, ${vcc}) WHERE ref = ${ref}`;
+    } catch { /* sütun henüz yoksa rezervasyonu engelleme */ }
     const isDraft = str(b.channel, 20) === "taslak";
     if (!isDraft) await logEvent(
       "booking_new",

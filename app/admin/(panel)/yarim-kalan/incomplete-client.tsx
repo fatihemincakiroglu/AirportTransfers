@@ -9,7 +9,14 @@ export type Incomplete = {
   pickup: string | null; dropoff: string | null; ride_date: string | null; ride_time: string | null;
   pax: number | null; vehicle: string | null; price: string | null; payment: string | null; payment_status: string | null;
   first_name: string | null; last_name: string | null; email: string | null; phone: string | null; created_at: string;
+  visitor_ip: string | null; visitor_country: string | null;
 };
+
+/** Ülke kodu → bayrak emojisi (CH → 🇨🇭) */
+const flag = (cc: string | null) =>
+  cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "";
+/** Aynı IP'den gelen satırlar için dönüşümlü renkler */
+const GROUP = ["#FEF3C7", "#DBEAFE", "#DCFCE7", "#FCE7F3", "#EDE9FE", "#FFEDD5"];
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("tr-TR", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
@@ -25,6 +32,12 @@ export default function IncompleteClient({ rows }: { rows: Incomplete[] }) {
     router.refresh();
   };
 
+  // IP başına deneme sayısı; 2+ olanlara grup rengi
+  const count = new Map<string, number>();
+  for (const r of rows) if (r.visitor_ip) count.set(r.visitor_ip, (count.get(r.visitor_ip) ?? 0) + 1);
+  const color = new Map<string, string>();
+  for (const [ip, n] of count) if (n > 1) color.set(ip, GROUP[color.size % GROUP.length]);
+
   if (!rows.length) return <Card><p className="text-sm text-stone-500">Yarım kalan kayıt yok.</p></Card>;
 
   return (
@@ -32,7 +45,7 @@ export default function IncompleteClient({ rows }: { rows: Incomplete[] }) {
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-[10px] uppercase tracking-wide text-stone-400">
-            {["Ref", "Geliş", "Bilgi", "Güzergâh", "Yolculuk", "Araç", "Tutar", "Eksik", ""].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}
+            {["Ref", "Geliş", "IP", "Bilgi", "Güzergâh", "Yolculuk", "Araç", "Tutar", "Eksik", ""].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -43,6 +56,21 @@ export default function IncompleteClient({ rows }: { rows: Incomplete[] }) {
               <tr key={r.id} className="border-t border-stone-100 align-top">
                 <td className="px-4 py-3 font-bold" style={{ color: C.pine }}>{r.ref}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-stone-500">{fmt(r.created_at)}</td>
+                <td className="px-4 py-3 whitespace-nowrap">
+                  {r.visitor_ip ? (
+                    <>
+                      <span className="rounded px-1.5 py-0.5 font-mono text-xs" style={{ background: color.get(r.visitor_ip) ?? "transparent", color: C.pine }}
+                        title={r.visitor_country ?? undefined}>
+                        {flag(r.visitor_country)} {r.visitor_ip}
+                      </span>
+                      {(count.get(r.visitor_ip) ?? 0) > 1 && (
+                        <span className="mt-1 block text-[10px] font-bold text-amber-700">bu IP&apos;den {count.get(r.visitor_ip)} deneme</span>
+                      )}
+                    </>
+                  ) : (
+                    <span className="text-stone-300" title="IP kaydı 02.01.2027'den itibaren tutuluyor">{flag(r.visitor_country) || "—"}</span>
+                  )}
+                </td>
                 <td className="px-4 py-3">
                   {contact && <span className="block">{contact}</span>}
                   {r.phone && <a href={`https://wa.me/${r.phone.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" className="block text-xs underline" style={{ color: C.pine }}>{r.phone}</a>}

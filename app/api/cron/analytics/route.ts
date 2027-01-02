@@ -37,5 +37,9 @@ export async function GET(req: NextRequest) {
         WHERE created_at < now() - interval '120 days' AND (gclid IS NOT NULL OR gbraid IS NOT NULL OR wbraid IS NOT NULL)`;
     } catch { /* tablo/sütun henüz yoksa */ }
   }
+  // Gönderen IP'si 14 gün saklanır (gizlilik politikası §2)
+  if (dbReady) {
+    try { await sql`UPDATE bookings SET visitor_ip = NULL WHERE visitor_ip IS NOT NULL AND created_at < now() - interval '14 days'`; } catch { /* sütun yoksa */ }
+  }
   return NextResponse.json({ ok: true, processed, reviews, drafts, waRefs });
 }

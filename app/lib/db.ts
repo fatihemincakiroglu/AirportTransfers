@@ -35,7 +35,7 @@ let schemaPromise: Promise<void> | null = null;
  * Şema sürümü. Tablo/kolon eklediğinde BU SAYIYI ARTIR; aksi hâlde yeni DDL çalışmaz.
  * Sürüm veritabanındaki `schema_meta` ile eşleşiyorsa hiçbir DDL çalışmaz (tek SELECT).
  */
-const SCHEMA_VERSION = 6;
+const SCHEMA_VERSION = 7; // 7: bookings.visitor_ip, visitor_country
 
 /**
  * Tabloları oluşturur (varsa dokunmaz).
@@ -262,6 +262,9 @@ async function createTables(tx: TransactionSql) {
   await tx`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS landing_page     TEXT`;
   await tx`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS collected_chf    NUMERIC(10,2)`; // tahsil edilen gerçek tutar
   await tx`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS completed_at     TIMESTAMPTZ`;   // "Tamamlandı" yapıldığı an
+  // Rezervasyon/taslak gönderenin IP'si ve ülkesi (kötüye kullanım ve tekrar tespiti; 14 gün sonra cron boşaltır)
+  await tx`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS visitor_ip       TEXT`;
+  await tx`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS visitor_country  TEXT`;
 }
 
 /**
