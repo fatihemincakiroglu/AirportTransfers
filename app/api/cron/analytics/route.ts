@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
   // Gönderen IP'si 14 gün saklanır (gizlilik politikası §2)
   if (dbReady) {
     try { await sql`UPDATE bookings SET visitor_ip = NULL WHERE visitor_ip IS NOT NULL AND created_at < now() - interval '14 days'`; } catch { /* sütun yoksa */ }
+    try { await sql`DELETE FROM ip_visits WHERE at < now() - interval '14 days'`; } catch { /* tablo yoksa */ }
   }
   return NextResponse.json({ ok: true, processed, reviews, drafts, waRefs });
 }

@@ -1,10 +1,11 @@
 // ─────────────────────────────────────────────────────────────
 //  ZİYARET SAYACI
 //  Vercel'in coğrafi başlıklarından ülke/şehir okunur.
-//  IP adresi HİÇBİR ŞEKİLDE saklanmaz; yalnızca günlük toplam tutulur.
+//  Düz IP saklanmaz: günlük toplamlar + 14 gün tutulan IP özeti (ip_visits, tekrar ziyaret sayımı).
 // ─────────────────────────────────────────────────────────────
 import { NextRequest, NextResponse } from "next/server";
 import { sql, ensureSchemaSafe, dbReady } from "../../lib/db";
+import { ipHash } from "../../lib/ipHash";
 
 export const runtime = "nodejs";
 
@@ -38,6 +39,10 @@ export async function POST(req: NextRequest) {
       VALUES (CURRENT_DATE, ${country}, ${city}, ${region}, ${String(lang ?? "").slice(0, 5)}, ${pageType(path)}, 1)
       ON CONFLICT (day, country, city, region, lang, page)
       DO UPDATE SET hits = visits.hits + 1`;
+    const hash = ipHash(h.get("x-forwarded-for")?.split(",")[0]);
+    if (hash) {
+      try { await sql`INSERT INTO ip_visits (ip_hash, page) VALUES (${hash}, ${pageType(path).slice(0, 40)})`; } catch { /* tablo yoksa */ }
+    }
 
     return NextResponse.json({ ok: true });
   } catch (e) {

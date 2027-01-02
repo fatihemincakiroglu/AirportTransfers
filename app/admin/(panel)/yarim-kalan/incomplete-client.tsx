@@ -12,6 +12,8 @@ export type Incomplete = {
   visitor_ip: string | null; visitor_country: string | null;
 };
 
+export type VisitStat = { sessions: number; pages: number; first_at: string; last_at: string };
+
 /** Ülke kodu → bayrak emojisi (CH → 🇨🇭) */
 const flag = (cc: string | null) =>
   cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "";
@@ -20,7 +22,7 @@ const GROUP = ["#FEF3C7", "#DBEAFE", "#DCFCE7", "#FCE7F3", "#EDE9FE", "#FFEDD5"]
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("tr-TR", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
-export default function IncompleteClient({ rows }: { rows: Incomplete[] }) {
+export default function IncompleteClient({ rows, visits }: { rows: Incomplete[]; visits: Record<string, VisitStat> }) {
   const router = useRouter();
   const [busy, setBusy] = useState<number | null>(null);
 
@@ -45,7 +47,7 @@ export default function IncompleteClient({ rows }: { rows: Incomplete[] }) {
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-[10px] uppercase tracking-wide text-stone-400">
-            {["Ref", "Geliş", "IP", "Bilgi", "Güzergâh", "Yolculuk", "Araç", "Tutar", "Eksik", ""].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}
+            {["Ref", "Geliş", "IP", "Giriş", "Bilgi", "Güzergâh", "Yolculuk", "Araç", "Tutar", "Eksik", ""].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -70,6 +72,14 @@ export default function IncompleteClient({ rows }: { rows: Incomplete[] }) {
                   ) : (
                     <span className="text-stone-300" title="IP kaydı 02.01.2027'den itibaren tutuluyor">{flag(r.visitor_country) || "—"}</span>
                   )}
+                </td>
+                <td className="px-4 py-3 whitespace-nowrap">
+                  {r.visitor_ip && visits[r.visitor_ip] ? (() => { const v = visits[r.visitor_ip!]; return (
+                    <span title={`İlk: ${fmt(v.first_at)} · Son: ${fmt(v.last_at)} · son 14 gün`}>
+                      <b style={{ color: v.sessions > 1 ? "#B45309" : C.pine }}>{v.sessions} kez</b>
+                      <span className="block text-[10px] text-stone-500">{v.pages} sayfa · ilk {fmt(v.first_at).slice(0, 5)}</span>
+                    </span>
+                  ); })() : <span className="text-stone-300" title="Ziyaret sayımı 02.01.2027'den itibaren">—</span>}
                 </td>
                 <td className="px-4 py-3">
                   {contact && <span className="block">{contact}</span>}

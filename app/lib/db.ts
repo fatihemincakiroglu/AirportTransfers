@@ -35,7 +35,7 @@ let schemaPromise: Promise<void> | null = null;
  * Şema sürümü. Tablo/kolon eklediğinde BU SAYIYI ARTIR; aksi hâlde yeni DDL çalışmaz.
  * Sürüm veritabanındaki `schema_meta` ile eşleşiyorsa hiçbir DDL çalışmaz (tek SELECT).
  */
-const SCHEMA_VERSION = 7; // 7: bookings.visitor_ip, visitor_country
+const SCHEMA_VERSION = 8; // 7: bookings.visitor_ip, visitor_country · 8: ip_visits
 
 /**
  * Tabloları oluşturur (varsa dokunmaz).
@@ -171,6 +171,15 @@ async function createTables(tx: TransactionSql) {
       PRIMARY KEY (day, country, city, region, lang, page)
     )`;
   await tx`CREATE INDEX IF NOT EXISTS visits_day_idx ON visits (day DESC)`;
+  // Sayfa görüntüleme başına IP özeti (düz IP değil) — rezervasyon yapanın kaç kez geldiğini saymak için; 14 gün
+  await tx`
+    CREATE TABLE IF NOT EXISTS ip_visits (
+      id      BIGSERIAL PRIMARY KEY,
+      ip_hash TEXT NOT NULL,
+      at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+      page    TEXT NOT NULL DEFAULT ''
+    )`;
+  await tx`CREATE INDEX IF NOT EXISTS ip_visits_hash_idx ON ip_visits (ip_hash, at)`;
 
   await tx`
     CREATE TABLE IF NOT EXISTS logs (
