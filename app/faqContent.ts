@@ -43,7 +43,7 @@ export const faqGroups: Record<"de" | "en", FaqGroup[]> = {
     {
       title: "Fahrzeuge & Gepäck",
       list: [
-        ["Welche Fahrzeuge haben Sie?", "Business Class: Mercedes-Benz E-Klasse, bis 2 Personen und 2 Koffer. Business & Family Class: Mercedes-Benz V-Klasse, bis 7 Personen und 7 Koffer. Premium Class: Mercedes-Benz S-Klasse, bis 3 Personen und 3 Koffer. Handgepäck zählt in der Regel nicht mit."],
+        ["Welche Fahrzeuge haben Sie?", "Business Class: Mercedes-Benz E-Klasse, bis 2 Personen und 2 grosse Koffer. Business & Family Class: Mercedes-Benz V-Klasse, bis 7 Personen und 7 grosse Koffer. Premium Class: Mercedes-Benz S-Klasse, bis 3 Personen und 3 grosse Koffer. Handgepäck kommt zusätzlich mit; Skitaschen (max. 4) und Sperriges bitte bei der Buchung angeben."],
         ["Wir sind 5 bis 7 Personen – passt das in ein Fahrzeug?", "Ja, in die Business & Family Class (V-Klasse) mit bis zu 7 Koffern. Zählen Sie das aufgegebene Gepäck ehrlich: mehr Koffer als Personen ist ein Zeichen für die grössere Klasse oder ein zweites Fahrzeug."],
         ["Nehmen Sie Hunde und Katzen mit?", "Ja, ohne Aufpreis – in einer Transportbox oder mit Sicherheitsgurt-Geschirr. Grosse Hunde in der Frachtbox reisen in der V-Klasse. Geben Sie das Tier bei der Buchung im Notizfeld an."],
         ["Passt ein Kinderwagen oder Golfgepäck?", "Ein zusammenklappbarer Buggy passt in jede Klasse; ein grosser Kombi-Kinderwagen, mehrere Golfbags oder Fahrräder gehören in die V-Klasse. Sperriges bitte im Notizfeld anmelden, damit der Laderaum vorbereitet ist."],
@@ -101,7 +101,7 @@ export const faqGroups: Record<"de" | "en", FaqGroup[]> = {
     {
       title: "Vehicles & luggage",
       list: [
-        ["Which vehicles do you have?", "Business Class: Mercedes-Benz E-Class, up to 2 people and 2 suitcases. Business & Family Class: Mercedes-Benz V-Class, up to 7 people and 7 suitcases. Premium Class: Mercedes-Benz S-Class, up to 3 people and 3 suitcases. Hand luggage does not usually count."],
+        ["Which vehicles do you have?", "Business Class: Mercedes-Benz E-Class, up to 2 people and 2 large suitcases. Business & Family Class: Mercedes-Benz V-Class, up to 7 people and 7 large suitcases. Premium Class: Mercedes-Benz S-Class, up to 3 people and 3 large suitcases. Hand luggage comes on top; please add ski bags (max. 4) and bulky items when booking."],
         ["We are 5 to 7 people – does that fit in one vehicle?", "Yes, in the Business & Family Class (V-Class) with up to 7 suitcases. Count checked luggage honestly: more suitcases than people is a sign for the larger class or a second vehicle."],
         ["Do you take dogs and cats?", "Yes, at no extra charge – in a carrier or with a seat-belt harness. Large dogs in a hold crate travel in the V-Class. State the animal in the remarks field when booking."],
         ["Does a pushchair or golf luggage fit?", "A folding buggy fits in every class; a large travel-system pram, several golf bags or bicycles belong in the V-Class. Please mention bulky items in the remarks field so the load space is prepared."],

@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { C, fleet, transferPrice, hourlyPrice, HOURLY, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, KM_RATE, BASE_FARE, INCLUDED_KM } from "../../config";
+import { useMemo, useState } from "react";
+import { C, fleet, routes, routeTripPrice, FIXED_PRICES, FIXED_PRICE_PERIODS, airportName, transferPrice, hourlyPrice, HOURLY, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, KM_RATE, BASE_FARE, INCLUDED_KM } from "../../config";
+import { luggageLabel } from "../../bookingInfo";
 import { tx } from "../../i18nX";
 import { useLang } from "../../providers";
 import { TopBar, SiteHeader, SiteFooter, FloatingButtons, PageHero, localName } from "../../components";
@@ -22,10 +24,27 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Arama için sadeleştirme: küçük harf, aksansız, boşluk/tire yok (zurich = Zürich) */
+const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\s\-.]/g, "");
+
 export default function PreiseClient() {
   const { lang, P } = useLang();
   const X = tx[lang];
   const PR = X.prices;
+  const [q, setQ] = useState("");
+  const routeRows = useMemo(
+    () => routes
+      .map((r) => ({ r, name: typeof r.to === "string" ? r.to : r.to[lang], alt: typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}` }))
+      .sort((a, b) => a.name.localeCompare(b.name, lang)),
+    [lang],
+  );
+  const shown = q.trim() ? routeRows.filter((x) => fold(x.alt).includes(fold(q.trim()))) : routeRows;
+  const fixedNames = FIXED_PRICES.map((f) => f.names[0]).join(", ");
+  const today = new Date().toISOString().slice(0, 10);
+  const dt = (d: string) => d.split("-").reverse().join(".");
+  const periodNote = FIXED_PRICE_PERIODS.filter((f) => f.to >= today)
+    .map((f) => ` ${f.names[0]} ${dt(f.from)}–${dt(f.to)}: ${lang === "de" ? "Sonderpreis" : "special price"} E ${f.business_class_e} / V ${f.business_family_v}.`).join("");
+  const bookHref = (name: string) => `${P("/buchung")}?${new URLSearchParams({ from: airportName(lang), to: name }).toString()}`;
 
 
 
@@ -72,7 +91,7 @@ export default function PreiseClient() {
                   />
                 </div>
                 <h3 className="mt-5 text-base font-bold" style={{ color: C.pine }}>{localName(v.name, lang)}</h3>
-                <p className="mt-0.5 text-xs text-stone-500">{v.car} · 👥 {v.pax} · 🧳 {v.bags}</p>
+                <p className="mt-0.5 text-xs text-stone-500">{v.car} · 👥 {v.pax} · 🧳 {luggageLabel(lang, v.bags)}</p>
                 <p className="mt-4 flex items-baseline gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-stone-500">{lang === "de" ? "ab" : "from"}</span>
                   <span className="font-display text-3xl font-semibold" style={{ color: C.pine }}>
@@ -83,6 +102,69 @@ export default function PreiseClient() {
               </a>
             ))}
           </div>
+        </div>
+
+        {/* ── P3: Hedefe göre sabit fiyatlar — arama + satırdan rezervasyon ── */}
+        <div className="mt-16" id="festpreise">
+          <SectionLabel>{lang === "de" ? "Festpreise ab Flughafen Zürich nach Ziel" : "Fixed prices from Zurich Airport by destination"}</SectionLabel>
+          <p className="mt-2 max-w-2xl text-sm text-stone-600">
+            {lang === "de"
+              ? `Tagespreis pro Fahrzeug, in beide Richtungen gleich. ${routes.length} Ziele – suchen Sie Ihren Ort und buchen Sie direkt aus der Liste.`
+              : `Daytime price per vehicle, the same in both directions. ${routes.length} destinations – search for your town and book straight from the list.`}
+          </p>
+          <div className="mt-5 max-w-md">
+            <label htmlFor="route-search" className="sr-only">{lang === "de" ? "Ort suchen" : "Search destination"}</label>
+            <input
+              id="route-search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+              placeholder={lang === "de" ? "Ort suchen, z. B. Luzern, Davos, Zermatt" : "Search a town, e.g. Lucerne, Davos, Zermatt"}
+              className="w-full rounded-full border border-stone-300 bg-white px-5 py-3 text-[15px] outline-none transition-colors focus:border-[#C9A24B] focus:ring-2 focus:ring-[#C9A24B]/30"
+            />
+          </div>
+          <div className="mt-5 max-h-[560px] overflow-auto rounded-2xl bg-white shadow-md ring-1 ring-black/5">
+            <table className="w-full text-sm">
+              <thead className="sticky top-0 z-10">
+                <tr style={{ background: C.pine }}>
+                  <th className="px-4 py-3 text-left text-[11px] font-extrabold uppercase tracking-wider text-white">{lang === "de" ? "Ziel" : "Destination"}</th>
+                  <th className="hidden px-4 py-3 text-right text-[11px] font-extrabold uppercase tracking-wider text-white sm:table-cell">km</th>
+                  {fleet.map((v) => (
+                    <th key={v.id} className={`px-4 py-3 text-right text-[11px] font-extrabold uppercase tracking-wider text-white ${v.id === "premium_s" ? "hidden md:table-cell" : ""}`}>{typeof v.name === "string" ? v.name : v.name[lang]}</th>
+                  ))}
+                  <th className="px-4 py-3" aria-label={lang === "de" ? "Buchen" : "Book"} />
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map(({ r, name }, i) => (
+                  <tr key={r.slug} className={i % 2 ? "bg-[#FBF9F3]" : "bg-white"}>
+                    <td className="px-4 py-2.5 font-bold" style={{ color: C.pine }}>
+                      <a href={P(`/${r.slug}`)} className="hover:underline">{name}</a>
+                    </td>
+                    <td className="hidden px-4 py-2.5 text-right tabular-nums text-stone-500 sm:table-cell">{r.km}</td>
+                    {fleet.map((v) => (
+                      <td key={v.id} className={`px-4 py-2.5 text-right tabular-nums text-stone-700 ${v.id === "premium_s" ? "hidden md:table-cell" : ""}`}>
+                        {routeTripPrice(r, v.id).toFixed(2)}
+                      </td>
+                    ))}
+                    <td className="px-3 py-2 text-right">
+                      <a href={bookHref(name)} className="inline-block whitespace-nowrap rounded-full px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white transition-transform hover:-translate-y-0.5" style={{ background: C.pine }}>
+                        {lang === "de" ? "Buchen" : "Book"}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+                {!shown.length && (
+                  <tr><td colSpan={6} className="px-4 py-6 text-center text-sm text-stone-600">
+                    {lang === "de" ? "Dieser Ort ist nicht in der Liste – " : "This place is not on the list – "}
+                    <a href={P("/buchung")} className="font-bold underline" style={{ color: C.pine }}>{lang === "de" ? "Preis für jede Adresse berechnen" : "calculate the price for any address"}</a>
+                  </td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-stone-500">
+            {lang === "de"
+              ? `Preise in CHF, inkl. MwSt. Nachts 00–06 Uhr +${Math.round(NIGHT_SURCHARGE_TRANSFER * 100)} %. ${fixedNames} (E- und V-Klasse): Festpreis rund um die Uhr.${periodNote}`
+              : `Prices in CHF, incl. VAT. At night 00–06 +${Math.round(NIGHT_SURCHARGE_TRANSFER * 100)}%. ${fixedNames} (E and V Class): fixed price around the clock.${periodNote}`}
+          </p>
         </div>
 
         {/* ── Rota tablosu ── */}

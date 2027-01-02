@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { C, airportName, type VehicleId } from "../../../config";
+import { luggageLabel } from "../../../bookingInfo";
 import { t } from "../../../i18n";
 import { useLang } from "../../../providers";
 import { TopBar, SiteHeader, SiteFooter, FloatingButtons } from "../../../components";
@@ -153,7 +154,7 @@ export default function EventClient({ e, faq }: { e: EventView; faq: [string, st
                   <Image src={v.img} alt={v.car} fill sizes="(max-width: 768px) 100vw, 300px" className="object-contain" />
                 </div>
                 <p className="mt-3 text-sm text-stone-600">
-                  👤 {de ? `bis ${v.pax} Personen` : `up to ${v.pax} passengers`} · 🧳 {v.bags}
+                  👤 {de ? `bis ${v.pax} Personen` : `up to ${v.pax} passengers`} · 🧳 {luggageLabel(de ? "de" : "en", v.bags)}
                 </p>
                 <p className="mt-3 font-mono text-2xl font-extrabold" style={{ color: C.pine }}>
                   <span className="mr-1 text-xs font-bold uppercase text-stone-500">{de ? "ab" : "from"}</span>{chf(v.price)}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { C, routes, fleet, MAX_PAX, KM_RATE, transferPrice, routeKmPrice, cityCenterPrice, hourlyPrice, fixedPrice, fixedTripPrice, isNightTime, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, airportName, chfText } from "../../config";
+import { C, routes, fleet, MAX_PAX, KM_RATE, transferPrice, routeKmPrice, cityCenterPrice, hourlyPrice, fixedPrice, fixedTripPrice, isNightTime, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, airportName, chfText, isZrhAirportText } from "../../config";
+import { priceConditions, luggageLabel, nextSteps } from "../../bookingInfo";
 import { t } from "../../i18n";
 import { tx } from "../../i18nX";
 import { useLang } from "../../providers";
@@ -364,6 +365,7 @@ export default function Buchung() {
   const cTo = showCustom ? (reversed ? custom!.from : custom!.to) : "";
   const pickupLabel = showCustom ? (cFrom || "—") : reversed ? n : origin;
   const dropoffLabel = showCustom ? (cTo || "—") : reversed ? (origin as string) : n;
+  const airportPickup = !hourly && isZrhAirportText(String(pickupLabel ?? ""));
   const dur = route
     ? lang === "de"
       ? route.min < 60 ? `${route.min} Min.` : `${Math.floor(route.min / 60)} Std.${route.min % 60 ? ` ${route.min % 60} Min.` : ""}`
@@ -775,6 +777,10 @@ export default function Buchung() {
           {step === 2 && hasTrip && (
             <>
               <h2 className="font-display mb-4 text-2xl font-semibold" style={{ color: C.pine }}>{D.selectCar}</h2>
+              {/* DEV-03: koşullar fiyatların hemen üstünde */}
+              <ul className="mb-4 grid gap-x-5 gap-y-1 rounded-2xl border px-4 py-3 text-xs sm:grid-cols-2" style={{ borderColor: `${C.gold}55`, background: "#FBF7EE", color: C.pine }}>
+                {priceConditions(lang, hourly).map((c) => <li key={c}>✓ {c}</li>)}
+              </ul>
               <div className="space-y-4">
                 {sorted.map((v, i) => (
                   // Kartın tamamı seçim yapar (Clarity: karta dokunulup bir şey olmuyordu — T18)
@@ -786,7 +792,7 @@ export default function Buchung() {
                     <div>
                       <h3 className="font-display text-lg font-semibold" style={{ color: C.pine }}>{localName(v.name, lang)}</h3>
                       <p className="text-sm text-stone-500">{v.car}</p>
-                      <p className="mt-1 text-sm">👥 {v.pax} · 🧳 {v.bags}</p>
+                      <p className="mt-1 text-sm">👥 {lang === "de" ? `bis ${v.pax} Personen` : `up to ${v.pax} passengers`} · 🧳 {luggageLabel(lang, v.bags)}</p>
                       <ul className="mt-2 grid gap-x-4 gap-y-0.5 text-xs text-stone-500 sm:grid-cols-2">
                         {D.feats.map((ft, j) => <li key={j}>✓ {ft}</li>)}
                       </ul>
@@ -898,6 +904,21 @@ export default function Buchung() {
                 </div>
 
                 <textarea rows={4} className={`${inputCls} mt-4`} placeholder={D.notes} value={f.notes} onChange={(e) => set("notes", e.target.value)} />
+
+                {/* DEV-08: buluşma noktası ve onayın ne zaman geleceği */}
+                {(() => { const ns = nextSteps(lang, airportPickup); return (
+                  <div className="mt-5 rounded-2xl border p-4" style={{ borderColor: `${C.gold}55`, background: "#FBF7EE" }}>
+                    <p className="text-sm font-bold" style={{ color: C.pine }}>{ns.title}</p>
+                    <dl className="mt-2 space-y-2 text-xs leading-relaxed text-stone-700">
+                      {ns.items.map(([k, v]) => (
+                        <div key={k} className="sm:grid sm:grid-cols-[130px_1fr] sm:gap-3">
+                          <dt className="font-bold" style={{ color: C.pine }}>{k}</dt>
+                          <dd>{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ); })()}
 
                 <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm">
                   <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="h-4 w-4 accent-[#C9A24B]" />
@@ -1048,7 +1069,7 @@ export default function Buchung() {
               <div className="mt-4 border-t border-stone-100 pt-4 text-sm">
                 <span className="block text-xs text-stone-500">{D.vehicle}</span>
                 <b>{localName(chosen.name, lang)}</b>
-                <p className="text-xs text-stone-500">{chosen.car} · {chosen.pax} 👥 · {chosen.bags} 🧳</p>
+                <p className="text-xs text-stone-500">{chosen.car} · {chosen.pax} 👥 · {luggageLabel(lang, chosen.bags)}</p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={chosen.img} alt={chosen.car} className="mx-auto mt-2 h-20 object-contain" />
               </div>
@@ -1077,7 +1098,9 @@ export default function Buchung() {
                     : `Night tariff 00–06 included (+${Math.round((hourly ? NIGHT_SURCHARGE_HOURLY : NIGHT_SURCHARGE_TRANSFER) * 100)}%)`}
                 </p>
               )}
-              <p className="mt-1 text-xs text-stone-500">{D.priceNote}</p>
+              <ul className="mt-3 space-y-1 border-t border-stone-100 pt-3 text-[11px] text-stone-600">
+                {priceConditions(lang, hourly).map((c) => <li key={c}>✓ {c}</li>)}
+              </ul>
             </div>
           )}
         </aside>

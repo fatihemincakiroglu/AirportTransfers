@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 
 import { C, routes, fleet, KM_RATE, routeTripPrice, isNightTime, airportName } from "../../config";
+import { luggageLabel } from "../../bookingInfo";
 import { t } from "../../i18n";
 import type { PostTeaser } from "../../blogTaxonomy";
 import { useLang } from "../../providers";
@@ -237,7 +238,7 @@ export default function RouteClient({ slug, guides, hotels }: { slug: string; gu
                     {localName(v.name, lang)}
                   </h3>
                   <p className="text-sm text-stone-500">{v.car}</p>
-                  <p className="mt-1 text-sm">👥 {v.pax} · 🧳 {v.bags}</p>
+                  <p className="mt-1 text-sm">👥 {v.pax} · 🧳 {luggageLabel(lang, v.bags)}</p>
                   <ul className="mt-2 grid gap-x-4 gap-y-0.5 text-xs text-stone-500 sm:grid-cols-2">
                     {D.feats.map((ft, j) => <li key={j}>✓ {ft}</li>)}
                   </ul>

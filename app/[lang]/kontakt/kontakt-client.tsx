@@ -114,8 +114,9 @@ export default function Kontakt() {
             className="mt-6 block rounded-full px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-wider text-white transition-transform hover:-translate-y-0.5"
             style={{ background: C.pine }}
           >
-            {K.send}
+            <span aria-hidden className="mr-2">💬</span>{K.send}
           </a>
+          <p className="mt-2 text-center text-xs text-stone-500">{K.sendHint}</p>
           <a data-track-skip href={mailHref(L.msg.subject, contactMessage())} onClick={() => saveContact()} className="mt-3 block text-center text-sm font-semibold text-stone-500 underline-offset-2 hover:underline">
             {K.orMail}
           </a>

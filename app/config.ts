@@ -36,7 +36,7 @@ export const GOOGLE_BUSINESS_URL = "https://share.google/lgVZZl2iY9Y65RCpb";
  * Google İşletme Profili puanı — ilk ekranlarda güven sinyali (T16). Elle güncellenir:
  * Google'daki puan/yorum sayısı değişince buradaki iki rakamı değiştirin (son kontrol: 23.10.2026).
  */
-export const GOOGLE_RATING = { value: 5.0, count: 15 };
+export const GOOGLE_RATING = { value: 5.0, count: 19 };
 /** Şehir merkezi (Zürich HB / Altstadt) sabit fiyat örneği için mesafe ve süre */
 export const CITY_CENTER = { km: 12, min: 20 };
 /** Google Maps gömme (API anahtarı gerektirmez) */
