@@ -91,9 +91,9 @@ export const INCLUDED_KM = 10;
 // 02.01.2027: transfer fiyatları zurichairport-taxi.ch ile eşitlendi (competitorPrices.ts).
 /** Asgari transfer ücreti (≈ ilk INCLUDED_KM km), CHF — mesafe eğrisinin ilk noktası */
 export const BASE_FARE: Record<VehicleId, number> = {
-  business_class_e: KM_CURVE.business_class_e[0][1],
-  business_family_v: KM_CURVE.business_family_v[0][1],
-  premium_s: KM_CURVE.premium_s[0][1],
+  business_class_e: Math.ceil(KM_CURVE.business_class_e[0][1]),
+  business_family_v: Math.ceil(KM_CURVE.business_family_v[0][1]),
+  premium_s: Math.ceil(KM_CURVE.premium_s[0][1]),
 };
 /** Uzun mesafede km başı (CHF/km, eğrinin son eğimi) — metinlerde "ca." ile gösterilir, sıralamada kullanılır */
 export const KM_RATE: Record<VehicleId, number> = { business_class_e: 2.3, business_family_v: 2.5, premium_s: 5.5 };
@@ -125,9 +125,11 @@ function curvePrice(km: number, vehicle: VehicleId): number {
   return pts[pts.length - 1][1];
 }
 
-const withNight = (p: number, time?: string | null) => round2(isNightTime(time) ? p * (1 + NIGHT_SURCHARGE_TRANSFER) : p);
+/** 02.01.2027: küsürat yukarı yuvarlanır (tam CHF). Önce kuruşa yuvarlanır ki 180.0000001 → 181 olmasın */
+const ceilChf = (p: number) => Math.ceil(round2(p));
+const withNight = (p: number, time?: string | null) => ceilChf(isNightTime(time) ? p * (1 + NIGHT_SURCHARGE_TRANSFER) : p);
 
-/** Adresten adrese fiyat: mesafe eğrisi (rakiple eşit), gece zammı, 0.01 yuvarlama */
+/** Adresten adrese fiyat: mesafe eğrisi (rakiple eşit), gece zammı, tam CHF'ye yukarı yuvarlama */
 export function transferPrice(km: number, vehicle: VehicleId, time?: string | null): number {
   return withNight(curvePrice(km, vehicle), time);
 }
