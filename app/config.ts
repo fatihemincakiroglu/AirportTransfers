@@ -171,12 +171,8 @@ export function routeTripPrice(r: { slug: string; to: LocalName; km: number }, v
 // bu tablodan çıkarıldı → rota sayfasındaki km fiyatı her yerde geçerli (sayfa = rezervasyon = ödeme).
 export const FIXED_PRICES: { names: string[]; business_class_e: number; business_family_v: number }[] = [
   { names: ["Laax"], business_class_e: 449, business_family_v: 499 },
-  { names: ["Saas-Fee"], business_class_e: 749, business_family_v: 839 },
   { names: ["Lenzerheide"], business_class_e: 429, business_family_v: 479 },
   { names: ["Andermatt"], business_class_e: 339, business_family_v: 373 },
-  { names: ["St. Anton am Arlberg", "St. Anton"], business_class_e: 549, business_family_v: 599 },
-  { names: ["Lech am Arlberg"], business_class_e: 549, business_family_v: 599 },
-  { names: ["Ischgl"], business_class_e: 699, business_family_v: 789 },
 ];
 
 /** Metni karşılaştırma için sadeleştirir: küçük harf, aksan yok, boşluk/tire/nokta yok */
