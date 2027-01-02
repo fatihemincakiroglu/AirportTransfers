@@ -133,7 +133,7 @@ const base = {
     },
     kontakt: {
       title: "Kontakt",
-      formTitle: "Senden",
+      formTitle: "Nachricht senden",
       name: "Ihr Name", email: "E-Mail", phone: "Telefon", message: "Nachricht",
       send: "Per WhatsApp senden", sendHint: "WhatsApp öffnet sich mit Ihrer Nachricht – bitte dort auf Senden tippen.", orMail: "…oder direkt per E-Mail senden",
       infoTitle: "Kontaktieren Sie uns",

@@ -124,28 +124,28 @@ export default function PreiseClient() {
             <table className="w-full text-sm">
               <thead className="sticky top-0 z-10">
                 <tr style={{ background: C.pine }}>
-                  <th className="px-4 py-3 text-left text-[11px] font-extrabold uppercase tracking-wider text-white">{lang === "de" ? "Ziel" : "Destination"}</th>
-                  <th className="hidden px-4 py-3 text-right text-[11px] font-extrabold uppercase tracking-wider text-white sm:table-cell">km</th>
+                  <th className="px-2.5 py-3 sm:px-4 text-left text-[11px] font-extrabold uppercase tracking-wider text-white">{lang === "de" ? "Ziel" : "Destination"}</th>
+                  <th className="hidden px-2.5 py-3 sm:px-4 text-right text-[11px] font-extrabold uppercase tracking-wider text-white sm:table-cell">km</th>
                   {fleet.map((v) => (
-                    <th key={v.id} className={`px-4 py-3 text-right text-[11px] font-extrabold uppercase tracking-wider text-white ${v.id === "premium_s" ? "hidden md:table-cell" : ""}`}>{typeof v.name === "string" ? v.name : v.name[lang]}</th>
+                    <th key={v.id} className={`px-2.5 py-3 sm:px-4 text-right text-[11px] font-extrabold uppercase tracking-wider text-white ${v.id === "premium_s" ? "hidden md:table-cell" : ""}`}>{typeof v.name === "string" ? v.name : v.name[lang]}</th>
                   ))}
-                  <th className="px-4 py-3" aria-label={lang === "de" ? "Buchen" : "Book"} />
+                  <th className="px-2.5 py-3 sm:px-4" aria-label={lang === "de" ? "Buchen" : "Book"} />
                 </tr>
               </thead>
               <tbody>
                 {shown.map(({ r, name }, i) => (
                   <tr key={r.slug} className={i % 2 ? "bg-[#FBF9F3]" : "bg-white"}>
-                    <td className="px-4 py-2.5 font-bold" style={{ color: C.pine }}>
+                    <td className="px-2.5 py-2.5 sm:px-4 font-bold" style={{ color: C.pine }}>
                       <a href={P(`/${r.slug}`)} className="hover:underline">{name}</a>
                     </td>
-                    <td className="hidden px-4 py-2.5 text-right tabular-nums text-stone-500 sm:table-cell">{r.km}</td>
+                    <td className="hidden px-2.5 py-2.5 sm:px-4 text-right tabular-nums text-stone-500 sm:table-cell">{r.km}</td>
                     {fleet.map((v) => (
-                      <td key={v.id} className={`px-4 py-2.5 text-right tabular-nums text-stone-700 ${v.id === "premium_s" ? "hidden md:table-cell" : ""}`}>
+                      <td key={v.id} className={`px-2.5 py-2.5 sm:px-4 text-right tabular-nums text-stone-700 ${v.id === "premium_s" ? "hidden md:table-cell" : ""}`}>
                         {routeTripPrice(r, v.id).toFixed(2)}
                       </td>
                     ))}
-                    <td className="px-3 py-2 text-right">
-                      <a href={bookHref(name)} className="inline-block whitespace-nowrap rounded-full px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white transition-transform hover:-translate-y-0.5" style={{ background: C.pine }}>
+                    <td className="px-2 py-2 text-right sm:px-3">
+                      <a href={bookHref(name)} className="inline-block whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] sm:px-4 sm:text-[11px] font-extrabold uppercase tracking-wider text-white transition-transform hover:-translate-y-0.5" style={{ background: C.pine }}>
                         {lang === "de" ? "Buchen" : "Book"}
                       </a>
                     </td>
