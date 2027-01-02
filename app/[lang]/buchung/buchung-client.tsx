@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { C, routes, fleet, MAX_PAX, KM_RATE, transferPrice, hourlyPrice, fixedPrice, fixedTripPrice, isNightTime, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, airportName, CITY_CENTER, chfText } from "../../config";
+import { C, routes, fleet, MAX_PAX, KM_RATE, transferPrice, routeKmPrice, cityCenterPrice, hourlyPrice, fixedPrice, fixedTripPrice, isNightTime, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, airportName, chfText } from "../../config";
 import { t } from "../../i18n";
 import { tx } from "../../i18nX";
 import { useLang } from "../../providers";
@@ -388,7 +388,7 @@ export default function Buchung() {
     if (hourly) return hourlyPrice(hourlyHours ?? 1, v.id, time);
     const fx = fixedFor(v);
     if (fx !== null) return fx;
-    if (route) return transferPrice(route.km, v.id, time);
+    if (route) return routeKmPrice(route, v.id, time);
     if (quote?.prices[v.id] !== undefined) return quote.prices[v.id]; // gerçek yol mesafesi tarifesi
     return 0; // mesafe (henüz) yok → fiyat gösterilmez, kabulde tarifeye göre hesaplanır
   };
@@ -609,7 +609,7 @@ export default function Buchung() {
               <div className="mt-3 flex gap-2 overflow-x-auto pb-1 text-xs [scrollbar-width:none]">
                 <span className="shrink-0 self-center font-bold uppercase tracking-wider text-stone-500">{lang === "de" ? "Beispiele:" : "Examples:"}</span>
                 {[
-                  { label: lang === "de" ? "Zürich Stadt" : "Zurich City", price: transferPrice(CITY_CENTER.km, "business_class_e") },
+                  { label: lang === "de" ? "Zürich Stadt" : "Zurich City", price: cityCenterPrice("business_class_e") },
                   ...routes.filter((r) => ["zurich-airport-to-zug", "zurich-airport-to-luzern", "zurich-airport-to-zermatt"].includes(r.slug))
                     .map((r) => ({ label: localName(r.to, lang), price: r.price })),
                 ].map((x) => (

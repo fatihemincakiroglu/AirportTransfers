@@ -3,6 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 // Sitenin tam adresi — kendi domainini bağlayınca burayı güncelle:
 import { ALPINE_ROUTE_DATA } from "./routeDataAlpine";
+import { ROUTE_PRICES, CITY_CENTER_PRICE, KM_CURVE } from "./competitorPrices";
 
 export const SITE_URL = "https://zrhairporttaxi.ch";
 
@@ -87,10 +88,17 @@ export type VehicleId = "business_class_e" | "business_family_v" | "premium_s";
  * Örnek E-Class 25 km → 83 + 15 × 3.00 = 128 CHF.
  */
 export const INCLUDED_KM = 10;
-/** Araç başına sabit fiyat (ilk INCLUDED_KM km dahil, CHF) — aynı zamanda en düşük transfer fiyatı */
-export const BASE_FARE: Record<VehicleId, number> = { business_class_e: 83, business_family_v: 85, premium_s: 100 };
-/** Araç başına km ücreti (CHF/km) — INCLUDED_KM'den sonraki her km */
-export const KM_RATE: Record<VehicleId, number> = { business_class_e: 3.0, business_family_v: 3.4, premium_s: 5.5 };
+// 02.01.2027: transfer fiyatları zurichairport-taxi.ch ile eşitlendi (competitorPrices.ts).
+/** Asgari transfer ücreti (≈ ilk INCLUDED_KM km), CHF — mesafe eğrisinin ilk noktası */
+export const BASE_FARE: Record<VehicleId, number> = {
+  business_class_e: KM_CURVE.business_class_e[0][1],
+  business_family_v: KM_CURVE.business_family_v[0][1],
+  premium_s: KM_CURVE.premium_s[0][1],
+};
+/** Uzun mesafede km başı (CHF/km, eğrinin son eğimi) — metinlerde "ca." ile gösterilir, sıralamada kullanılır */
+export const KM_RATE: Record<VehicleId, number> = { business_class_e: 2.3, business_family_v: 2.5, premium_s: 5.5 };
+/** Saatlik tarifenin km karşılığı (değişmedi) */
+export const HOURLY_KM_RATE: Record<VehicleId, number> = { business_class_e: 3.0, business_family_v: 3.4, premium_s: 5.5 };
 /** Gece tarifesi 00:00–06:00: transfer %20, saatlik %30 */
 export const NIGHT_FROM = "00:00", NIGHT_TO = "06:00";
 export const NIGHT_SURCHARGE_TRANSFER = 0.20;
@@ -106,19 +114,38 @@ export function isNightTime(time?: string | null): boolean {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** Adresten adrese fiyat: sabit fiyat (ilk 10 km) + aşan km × araç ücreti, gece zammı, 0.01 yuvarlama */
-export function transferPrice(km: number, vehicle: VehicleId, time?: string | null): number {
-  const extraKm = Math.max(0, km - INCLUDED_KM);
-  let p = BASE_FARE[vehicle] + extraKm * KM_RATE[vehicle];
-  if (isNightTime(time)) p *= 1 + NIGHT_SURCHARGE_TRANSFER;
-  return round2(p);
+/** Mesafe eğrisi (gece zammı yok): kırılma noktaları arasında doğrusal, altı asgari, üstü son eğim */
+function curvePrice(km: number, vehicle: VehicleId): number {
+  const pts = KM_CURVE[vehicle];
+  if (km <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    const [k0, p0] = pts[i - 1], [k1, p1] = pts[i];
+    if (km <= k1 || i === pts.length - 1) return p0 + ((km - k0) * (p1 - p0)) / (k1 - k0);
+  }
+  return pts[pts.length - 1][1];
 }
+
+const withNight = (p: number, time?: string | null) => round2(isNightTime(time) ? p * (1 + NIGHT_SURCHARGE_TRANSFER) : p);
+
+/** Adresten adrese fiyat: mesafe eğrisi (rakiple eşit), gece zammı, 0.01 yuvarlama */
+export function transferPrice(km: number, vehicle: VehicleId, time?: string | null): number {
+  return withNight(curvePrice(km, vehicle), time);
+}
+
+/** Sabit rotanın km fiyatı: rakibin o rota için fiyatı (ROUTE_PRICES), yoksa mesafe eğrisi; gece zammı dahil */
+export function routeKmPrice(r: { slug: string; km: number }, vehicle: VehicleId, time?: string | null): number {
+  const o = ROUTE_PRICES[r.slug]?.[vehicle];
+  return o !== undefined ? withNight(o, time) : transferPrice(r.km, vehicle, time);
+}
+
+/** Zürich şehir merkezi örnek fiyatı (rakipte Zürich HB) */
+export const cityCenterPrice = (vehicle: VehicleId, time?: string | null) => withNight(CITY_CENTER_PRICE[vehicle], time);
 
 /** Saatlik fiyat: max(zaman, saat×25km×ücret), gece zammı, 5 CHF'e yukarı yuvarlama */
 export function hourlyPrice(hours: number, vehicle: VehicleId, time?: string | null): number {
   const h = Math.max(1, Math.ceil(hours));
   const byTime = HOURLY.firstHour + (h - 1) * HOURLY.extraHour;
-  const byKm = h * HOURLY.kmPerHour * KM_RATE[vehicle];
+  const byKm = h * HOURLY.kmPerHour * HOURLY_KM_RATE[vehicle];
   let p = Math.max(byTime, byKm);
   if (isNightTime(time)) p *= 1 + NIGHT_SURCHARGE_HOURLY;
   return Math.ceil(p / HOURLY.roundUpTo) * HOURLY.roundUpTo;
@@ -128,13 +155,10 @@ export function hourlyPrice(hours: number, vehicle: VehicleId, time?: string | n
  * Sabit rota sayfası fiyatı — rezervasyon ve sunucu ile aynı kural: (dönemsel) sabit fiyat varsa o, yoksa km tarifesi.
  * Rota ve otel sayfaları bunu kullanır; böylece araç seçiminden önce ve sonra aynı fiyat görünür.
  */
-export function routeTripPrice(r: { to: LocalName; km: number }, vehicle: VehicleId, time?: string | null, date?: string | null): number {
+export function routeTripPrice(r: { slug: string; to: LocalName; km: number }, vehicle: VehicleId, time?: string | null, date?: string | null): number {
   const place = typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`;
-  return fixedPrice(place, vehicle, date) ?? transferPrice(r.km, vehicle, time);
+  return fixedPrice(place, vehicle, date) ?? routeKmPrice(r, vehicle, time);
 }
-
-/** Sabit rotanın gündüz Business Class fiyatı ("ab CHF …") */
-export const routeBasePrice = (km: number) => transferPrice(km, "business_class_e");
 
 // ─────────────────────────────────────────────────────────────
 //  TEK FİYAT TABLOSU (Zürich Flughafen çıkışı, araç başına, CHF, KDV dahil)
@@ -229,7 +253,7 @@ export const routes: { slug: string; to: LocalName; km: number; min: number; pri
   [...ROUTE_DATA, ...ALPINE_ROUTE_DATA].map((r) => ({
     ...r,
     // Tek fiyat tablosunda varsa sabit Business Class fiyatı, yoksa mesafe tarifesi
-    price: fixedPrice(typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`, "business_class_e") ?? routeBasePrice(r.km),
+    price: fixedPrice(typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`, "business_class_e") ?? routeKmPrice(r, "business_class_e"),
   }));
 
 
@@ -341,6 +365,6 @@ export const chfText = (n: number) => (Number.isInteger(n) ? String(n) : n.toFix
 /** Yapısal veri priceRange: en ucuz sabit fiyat – sabit rotaların en pahalı Premium gündüz fiyatı */
 export const PRICE_RANGE = (() => {
   const lo = Math.min(...Object.values(BASE_FARE));
-  const hi = Math.max(...ROUTE_DATA.map((r) => transferPrice(r.km, "premium_s")));
-  return `CHF ${lo} - CHF ${Math.ceil(hi)}`;
+  const hi = Math.max(...ROUTE_DATA.map((r) => routeKmPrice(r, "premium_s")));
+  return `CHF ${chfText(lo)} - CHF ${Math.ceil(hi)}`;
 })();

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { eventPages, findEventPage } from "../../../eventPages";
 import { swissEvents } from "../../../eventsContent";
-import { routes, fleet, routeTripPrice, transferPrice, CITY_CENTER, WHATSAPP_NUMBER, altFor } from "../../../config";
+import { routes, fleet, routeTripPrice, cityCenterPrice, CITY_CENTER, WHATSAPP_NUMBER, altFor } from "../../../config";
 import { blogPosts } from "../../../blogContent";
 import { teaserOf } from "../../../blogTaxonomy";
 import { langAlternates, localizePath } from "../../../paths";
@@ -49,7 +49,7 @@ export default async function Page({ params }: Params) {
     pax: v.pax,
     bags: v.bags,
     img: v.img,
-    price: route ? routeTripPrice(route, v.id, null, e.start) : transferPrice(CITY_CENTER.km, v.id),
+    price: route ? routeTripPrice(route, v.id, null, e.start) : cityCenterPrice(v.id),
   }));
 
   const view: EventView = {

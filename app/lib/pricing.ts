@@ -1,7 +1,7 @@
 // Sunucu tarafı fiyat doğrulaması: tarayıcıdan gelen tutara güvenilmez.
 // Sabit rota ve saatlik rezervasyonlarda fiyat tarifeden yeniden hesaplanır;
 // özel güzergâhta (mesafe bilinmiyor) tarayıcının tahmini tutarı kullanılır.
-import { routes, transferPrice, hourlyPrice, fixedPrice, fixedTripPrice, type VehicleId } from "../config";
+import { routes, transferPrice, routeKmPrice, hourlyPrice, fixedPrice, fixedTripPrice, type VehicleId } from "../config";
 import { routeDistanceKm, cleanHints } from "./distance";
 
 const VEHICLES: VehicleId[] = ["business_class_e", "business_family_v", "premium_s"];
@@ -19,7 +19,7 @@ export function serverPrice(b: Record<string, unknown>): number | null {
     ? fixedPrice(typeof r.to === "string" ? r.to : `${r.to.de} ${r.to.en}`, vehicle, date)
     : fixedTripPrice(typeof b.pickup === "string" ? b.pickup : null, typeof b.dropoff === "string" ? b.dropoff : null, vehicle, date);
   if (fixed !== null) return fixed;
-  if (r) return transferPrice(r.km, vehicle, time);
+  if (r) return routeKmPrice(r, vehicle, time);
   return null; // özel güzergâh → serverPriceAsync
 }
 

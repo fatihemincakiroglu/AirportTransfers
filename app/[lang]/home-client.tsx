@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import { Fragment, useEffect, useState } from "react";
-import { C, HERO_IMAGES, SLIDE_MS, routes, fleet, gallery, altFor, CITY_CENTER, transferPrice, chfText, GOOGLE_BUSINESS_URL, GOOGLE_RATING } from "../config";
+import { C, HERO_IMAGES, SLIDE_MS, routes, fleet, gallery, altFor, CITY_CENTER, cityCenterPrice, chfText, GOOGLE_BUSINESS_URL, GOOGLE_RATING } from "../config";
 import { t } from "../i18n";
 import { tx } from "../i18nX";
 import { useLang } from "../providers";
@@ -332,7 +332,7 @@ const HERO_VARIANT: "A" | "B" | "C" = "B"; // seçilen: B (fildişi kart) — 26
 function HeroPrice() {
   const { lang, P } = useLang();
   const de = lang === "de";
-  const city = chfText(transferPrice(CITY_CENTER.km, "business_class_e"));
+  const city = chfText(cityCenterPrice("business_class_e"));
   // Listede 6 şehir, fiyata göre artan
   const popular = routes
     .filter((r) => ["zurich-airport-to-zug", "zurich-airport-to-luzern", "zurich-airport-to-basel", "zurich-airport-to-grindelwald", "zurich-airport-to-st-moritz", "zurich-airport-to-zermatt"].includes(r.slug))

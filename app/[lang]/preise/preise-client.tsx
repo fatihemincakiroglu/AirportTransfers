@@ -74,12 +74,12 @@ export default function PreiseClient() {
                 <h3 className="mt-5 text-base font-bold" style={{ color: C.pine }}>{localName(v.name, lang)}</h3>
                 <p className="mt-0.5 text-xs text-stone-500">{v.car} · 👥 {v.pax} · 🧳 {v.bags}</p>
                 <p className="mt-4 flex items-baseline gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-stone-500">{lang === "de" ? "ab" : "from"}</span>
                   <span className="font-display text-3xl font-semibold" style={{ color: C.pine }}>
-                    CHF {KM_RATE[v.id].toFixed(2)}
+                    CHF {BASE_FARE[v.id].toFixed(2)}
                   </span>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.15em]" style={{ color: C.gold }}>{lang === "de" ? "pro km" : "per km"}</span>
                 </p>
-                <p className="text-xs text-stone-400">{lang === "de" ? `+ Grundpreis CHF ${BASE_FARE[v.id]} (inkl. erste ${INCLUDED_KM} km)` : `+ base fare CHF ${BASE_FARE[v.id]} (incl. first ${INCLUDED_KM} km)`}</p>
+                <p className="text-xs text-stone-400">{lang === "de" ? `Mindestpreis bis ca. ${INCLUDED_KM} km · Langstrecke ca. CHF ${KM_RATE[v.id].toFixed(2)}/km` : `Minimum fare up to approx. ${INCLUDED_KM} km · long distance approx. CHF ${KM_RATE[v.id].toFixed(2)}/km`}</p>
               </a>
             ))}
           </div>
@@ -91,8 +91,8 @@ export default function PreiseClient() {
           <SectionLabel>{lang === "de" ? "So berechnet sich Ihr Festpreis" : "How your fixed price is calculated"}</SectionLabel>
           <p className="mt-2 max-w-2xl text-sm text-stone-600">
             {lang === "de"
-              ? `Grundpreis inkl. der ersten ${INCLUDED_KM} km + jeder weitere Kilometer × Kilometerpreis der Fahrzeugklasse. Die Distanz wird bei der Buchung aus der tatsächlichen Fahrstrecke ermittelt – für jede Adresse in der Schweiz und den Nachbarländern.`
-              : `Base fare incl. the first ${INCLUDED_KM} km + each additional kilometre × the class kilometre rate. The distance is determined at booking from the actual driving route – for any address in Switzerland and neighbouring countries.`}
+              ? `Für unsere Strecken gilt ein fester Preis pro Fahrzeug. Für andere Adressen richtet sich der Preis nach der tatsächlichen Fahrstrecke: Mindestpreis bis ca. ${INCLUDED_KM} km, danach ein Kilometerpreis, der mit der Distanz leicht sinkt – für jede Adresse in der Schweiz und den Nachbarländern.`
+              : `Our routes have a fixed price per vehicle. For other addresses the price depends on the actual driving route: minimum fare up to approx. ${INCLUDED_KM} km, then a kilometre rate that decreases slightly with distance – for any address in Switzerland and neighbouring countries.`}
           </p>
           <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-md ring-1 ring-black/5">
             <table className="w-full text-sm">
@@ -121,8 +121,8 @@ export default function PreiseClient() {
           </div>
           <p className="mt-3 text-xs text-stone-500">
             {lang === "de"
-              ? `Kilometerpreis ab ${INCLUDED_KM} km: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.de} CHF ${KM_RATE[v.id].toFixed(2)}`).join(" · ")}. Grundpreis inkl. ${INCLUDED_KM} km: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.de} CHF ${BASE_FARE[v.id]}`).join(" · ")}. Alle Preise pro Fahrzeug, inkl. MwSt., Meet & Greet, Flugverfolgung, 60 Min. Wartezeit und Kindersitzen.`
-              : `Kilometre rate after ${INCLUDED_KM} km: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.en} CHF ${KM_RATE[v.id].toFixed(2)}`).join(" · ")}. Base fare incl. ${INCLUDED_KM} km: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.en} CHF ${BASE_FARE[v.id]}`).join(" · ")}. All prices per vehicle, incl. VAT, meet & greet, flight tracking, 60 min waiting time and child seats.`}
+              ? `Mindestpreis bis ca. ${INCLUDED_KM} km: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.de} CHF ${BASE_FARE[v.id].toFixed(2)}`).join(" · ")}. Kilometerpreis auf Langstrecken ca.: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.de} CHF ${KM_RATE[v.id].toFixed(2)}`).join(" · ")}. Alle Preise pro Fahrzeug, inkl. MwSt., Meet & Greet, Flugverfolgung, 60 Min. Wartezeit und Kindersitzen.`
+              : `Minimum fare up to approx. ${INCLUDED_KM} km: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.en} CHF ${BASE_FARE[v.id].toFixed(2)}`).join(" · ")}. Kilometre rate on long trips approx.: ${fleet.map((v) => `${typeof v.name === "string" ? v.name : v.name.en} CHF ${KM_RATE[v.id].toFixed(2)}`).join(" · ")}. All prices per vehicle, incl. VAT, meet & greet, flight tracking, 60 min waiting time and child seats.`}
           </p>
           <a href={P("/buchung")} className="mt-6 inline-block rounded-full px-6 py-3 text-sm font-extrabold uppercase tracking-wider transition-transform hover:-translate-y-0.5" style={{ background: C.gold, color: C.pine }}>
             {lang === "de" ? "Preis für meine Adresse berechnen" : "Calculate the price for my address"} →

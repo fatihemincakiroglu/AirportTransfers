@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 import { useEffect, useState } from "react";
 
-import { C, routes, fleet, KM_RATE, MAX_PAX, transferPrice, fixedTripPrice, isNightTime, airportName } from "./config";
+import { C, routes, fleet, KM_RATE, MAX_PAX, transferPrice, routeKmPrice, fixedTripPrice, isNightTime, airportName } from "./config";
 import { t } from "./i18n";
 import { useLang } from "./providers";
 import { PlaceField, SelectField, labelCls, fieldWrap, fieldInput, todayISO, minTimeFor, isPastDateTime, localName } from "./components";
@@ -76,7 +76,7 @@ export default function PriceCalc({ defaultTo = "", toCoords, title, source = "i
   // Tek fiyat tablosu: hedef sabit fiyatlıysa adres ve saatten bağımsız; S-Class mesafe tarifesiyle
   const fixedAny = fixedTripPrice(from, to, "business_class_e", date) !== null;
   const amountFor = (id: (typeof fleet)[number]["id"]): number | null =>
-    fixedTripPrice(from, to, id, date) ?? (km !== null ? transferPrice(km, id, time || null) : null);
+    fixedTripPrice(from, to, id, date) ?? (route ? routeKmPrice(route, id, time || null) : km !== null ? transferPrice(km, id, time || null) : null);
   const night = isNightTime(time) && !fixedAny;
   const past = isPastDateTime(date, time);
   const chf = (n: number) => `CHF ${n.toFixed(2)}`;

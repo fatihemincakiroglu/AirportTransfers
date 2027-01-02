@@ -4,11 +4,12 @@
 //  araç/bagaj, çocuk, evcil hayvan, sınır ötesi, saatlik, kurumsal, otofrei hedefler.
 //  Tüm gruplar FAQPage şemasına girer.
 // ─────────────────────────────────────────────────────────────
-import { BASE_FARE, KM_RATE, INCLUDED_KM, HOURLY, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, chfText } from "./config";
+import { BASE_FARE, KM_RATE, INCLUDED_KM, HOURLY, NIGHT_SURCHARGE_TRANSFER, NIGHT_SURCHARGE_HOURLY, chfText, cityCenterPrice } from "./config";
 
 // Fiyat rakamları elle yazılmaz — config'ten gelir (tarife değişince SSS de değişir).
 const fare = (v: keyof typeof BASE_FARE) => chfText(BASE_FARE[v]);
 const rate = (v: keyof typeof KM_RATE) => KM_RATE[v].toFixed(2);
+const city = (v: keyof typeof BASE_FARE) => chfText(cityCenterPrice(v));
 const nightT = Math.round(NIGHT_SURCHARGE_TRANSFER * 100), nightH = Math.round(NIGHT_SURCHARGE_HOURLY * 100);
 
 export type FaqGroup = { title: string; list: [string, string][] };
@@ -18,9 +19,9 @@ export const faqGroups: Record<"de" | "en", FaqGroup[]> = {
     {
       title: "Preise & Zahlung",
       list: [
-        ["Wie wird der Preis berechnet?", `Nach Kilometertarif: Die ersten ${INCLUDED_KM} km sind im Grundpreis enthalten (Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}), jeder weitere Kilometer kostet Business Class CHF ${rate("business_class_e")}, Business & Family Class CHF ${rate("business_family_v")}, Premium Class CHF ${rate("premium_s")}. Die Distanz wird bei der Buchung aus der tatsächlichen Fahrstrecke ermittelt. Der Preis gilt pro Fahrzeug, inkl. MwSt.`],
-        ["Was kostet ein Taxi vom Flughafen Zürich in die Stadt?", `Das hängt von der genauen Adresse ab. Bis ${INCLUDED_KM} km gilt der Grundpreis (Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}); die Zürcher Innenstadt liegt knapp darüber, der Preis also nur wenige Franken über dem Grundpreis. Geben Sie Ihre Adresse im Buchungsassistenten ein – der Festpreis erscheint sofort, ohne Anmeldung.`],
-        ["Gibt es einen Mindestpreis?", `Ja, der Grundpreis ist zugleich der Mindestpreis und enthält die ersten ${INCLUDED_KM} km: Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}.`],
+        ["Wie wird der Preis berechnet?", `Für alle Strecken auf unserer Website gilt ein fester Preis pro Fahrzeug, der vor der Buchung angezeigt wird. Für andere Adressen richtet sich der Preis nach der tatsächlichen Fahrstrecke: Bis rund ${INCLUDED_KM} km gilt der Mindestpreis (Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}), auf längeren Strecken kostet jeder weitere Kilometer rund CHF ${rate("business_class_e")} (Business), CHF ${rate("business_family_v")} (Business & Family) bzw. CHF ${rate("premium_s")} (Premium). Alle Preise pro Fahrzeug, inkl. MwSt.`],
+        ["Was kostet ein Taxi vom Flughafen Zürich in die Stadt?", `Zum Hauptbahnhof Zürich kostet die Fahrt CHF ${city("business_class_e")} in der Business Class und CHF ${city("business_family_v")} in der Business & Family Class (Premium Class CHF ${city("premium_s")}). Für andere Adressen in der Stadt weicht der Preis je nach Strecke nur wenig ab – geben Sie Ihre Adresse im Buchungsassistenten ein, der Festpreis erscheint sofort, ohne Anmeldung.`],
+        ["Gibt es einen Mindestpreis?", `Ja, bis rund ${INCLUDED_KM} km gilt der Mindestpreis: Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}.`],
         ["Gibt es einen Nachtzuschlag?", `Zwischen 00:00 und 06:00 Uhr gilt ein Nachttarif von ${nightT} % (Stundenbuchungen ${nightH} %). Er wird bei der Buchung sofort im Preis angezeigt. Tagsüber, am Wochenende und an Feiertagen gibt es keine Zuschläge.`],
         ["Kann ich online bezahlen?", "Ja, sicher über Stripe mit Kreditkarte, TWINT, Apple Pay oder Google Pay – direkt im letzten Buchungsschritt. Alternativ bezahlen Sie im Fahrzeug bar, mit Karte oder TWINT."],
         ["Bekomme ich eine Rechnung mit Mehrwertsteuer?", "Ja, automatisch per E-Mail für jede Fahrt: mit Buchungsreferenz, Strecke, Betrag netto, MwSt. und brutto. Firmenkunden erhalten auf Wunsch eine monatliche Sammelrechnung."],
@@ -76,9 +77,9 @@ export const faqGroups: Record<"de" | "en", FaqGroup[]> = {
     {
       title: "Prices & payment",
       list: [
-        ["How is the price calculated?", `By kilometre tariff: the first ${INCLUDED_KM} km are included in the base fare (Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}); each additional kilometre costs Business Class CHF ${rate("business_class_e")}, Business & Family Class CHF ${rate("business_family_v")}, Premium Class CHF ${rate("premium_s")}. The distance is determined at booking from the actual driving route. The price is per vehicle, incl. VAT.`],
-        ["How much is a taxi from Zurich Airport to the city?", `It depends on the exact address. Up to ${INCLUDED_KM} km the base fare applies (Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}); central Zurich is just beyond that, so the price is only a few francs above the base fare. Enter your address in the booking assistant – the fixed price appears immediately, no sign-up needed.`],
-        ["Is there a minimum fare?", `Yes, the base fare is also the minimum fare and includes the first ${INCLUDED_KM} km: Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}.`],
+        ["How is the price calculated?", `Every route on our website has a fixed price per vehicle, shown before you book. For other addresses the price depends on the actual driving route: up to about ${INCLUDED_KM} km the minimum fare applies (Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}); on longer trips each additional kilometre costs about CHF ${rate("business_class_e")} (Business), CHF ${rate("business_family_v")} (Business & Family) or CHF ${rate("premium_s")} (Premium). All prices per vehicle, incl. VAT.`],
+        ["How much is a taxi from Zurich Airport to the city?", `To Zurich main station the ride costs CHF ${city("business_class_e")} in Business Class and CHF ${city("business_family_v")} in Business & Family Class (Premium Class CHF ${city("premium_s")}). For other addresses in the city the price differs only slightly depending on the route – enter your address in the booking assistant and the fixed price appears immediately, no sign-up needed.`],
+        ["Is there a minimum fare?", `Yes, up to about ${INCLUDED_KM} km the minimum fare applies: Business Class CHF ${fare("business_class_e")}, Business & Family Class CHF ${fare("business_family_v")}, Premium Class CHF ${fare("premium_s")}.`],
         ["Is there a night surcharge?", `Between midnight and 6 am a night tariff of ${nightT} % applies (hourly bookings ${nightH} %). It is shown in the price immediately when booking. Daytime, weekends and public holidays carry no surcharges.`],
         ["Can I pay online?", "Yes, securely via Stripe with credit card, TWINT, Apple Pay or Google Pay – right in the last booking step. Alternatively pay in the vehicle by cash, card or TWINT."],
         ["Do I get an invoice with VAT?", "Yes, automatically by email for every journey: with booking reference, route, net amount, VAT and gross amount. Corporate clients can receive a monthly consolidated invoice on request."],
