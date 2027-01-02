@@ -39,6 +39,7 @@ const PAGES: [string, "weekly" | "monthly" | "yearly", number, string?][] = [
   ["/faq", "monthly", 0.6],
   ["/staedte", "weekly", 0.8],
   ["/preise", "monthly", 0.8],
+  ["/taxi", "weekly", 0.9],
   ["/events", "monthly", 0.7],
   ...eventPages.map((e): [string, "monthly", number] => [`/events/${e.slug}`, "monthly", 0.7]),
   ["/blog", "weekly", 0.7],

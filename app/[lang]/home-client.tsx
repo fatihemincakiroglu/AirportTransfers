@@ -14,6 +14,8 @@ import {
 
 // ── Yorum marquee'si — modül seviyesinde tanımlı (her render'da yeniden oluşmaz) ──
 import { reviews, reviewStats, type Review } from "../reviews";
+import TaxiSection from "./taxi/taxi-section";
+import { taxiText } from "./taxi/taxi-content";
 
 function ReviewCard({ r }: { r: Review }) {
   return (
@@ -47,7 +49,8 @@ function ReviewRow({ items, dir }: { items: Review[]; dir: "left" | "right" }) {
   );
 }
 
-export default function Home() {
+/** variant="taxi": /taxi açılış sayfası — aynı ana sayfa, anahtar kelimeye özel H1 ve ek bölüm */
+export default function Home({ variant }: { variant?: "taxi" } = {}) {
   const { lang, P } = useLang();
   const X = tx[lang];
   const L = t[lang];
@@ -114,9 +117,9 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 px-5 pb-16 pt-5 text-white md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:grid-rows-[auto_auto_1fr] md:gap-x-12 md:gap-y-0 md:pb-24 md:pt-24">
           <div className="md:col-start-1 md:row-start-1">
             <h1 className="font-display text-[2rem] font-semibold leading-[1.08] md:text-6xl">
-              {lang === "de" ? "Flughafentaxi Zürich" : "Zurich Airport Taxi"}
+              {variant === "taxi" ? taxiText[lang].h1 : lang === "de" ? "Flughafentaxi Zürich" : "Zurich Airport Taxi"}
               <span className="mt-1 block text-[1.35rem] md:text-4xl" style={{ color: C.gold }}>
-                {lang === "de" ? "Privattransfer zum Festpreis" : "Fixed-Price Private Transfer"}
+                {variant === "taxi" ? taxiText[lang].h1sub : lang === "de" ? "Privattransfer zum Festpreis" : "Fixed-Price Private Transfer"}
               </span>
             </h1>
           </div>
@@ -167,6 +170,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {variant === "taxi" && <TaxiSection />}
 
       {/* ── Routes preview ──────────────────────────────────── */}
       <section id="strecken" className="mx-auto max-w-7xl px-5 py-16 md:py-24">

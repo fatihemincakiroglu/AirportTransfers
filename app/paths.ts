@@ -37,6 +37,7 @@ export const SEGMENTS: Record<string, Seg> = {
   preise:          seg("preise", "prices"),
   events:          seg("events", "events"),
   hotels:          seg("hoteltransfer", "hotel-transfers"),
+  taxi:            seg("taxi", "taxi"),
 };
 
 type L = LangCode;
